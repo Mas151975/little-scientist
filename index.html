@@ -812,7 +812,7 @@ function hoverUnit(id,g){
 let curUnit="u1",curLesson=null;
 function openUnit(id){const u=UNITS.find(x=>x.id===id);hoverUnit(null);
  if(!unitOpen(u)){play("sfx_wrong",sBad);if(unitBuilt(u)){voice("v_locked","المحطة دي هتفتح لما تخلّص اللي قبلها");tip("خلّص **الوحدة "+(u.n-1)+"** الأول، وبعدها محطة «"+u.name+"» هتفتح لك 🔓","استنى شوية")}else tip("وحدة «"+u.name+"» بتتجهز دلوقتي.. وهتفتح لك هنا قريب جدًا! 🛠️","قريبًا");return}
- tap();voice(AUDIO.v_next?"v_next":"v_unit"+u.n,"يلا بينا على محطة "+u.name);curUnit=id;
+ tap();curUnit=id;
  $("#uE").innerHTML='<img src="'+IMG[u.img]+'" alt="">';$("#uT").textContent="الوحدة "+u.n+": "+u.name;$("#uP").textContent="📍 "+u.place;
  $("#uFox").innerHTML='<img src="'+IMG.fennec+'" alt=""><p>'+bold(u.fact)+'</p>';
  const L=unitLessons(u);const done=L.filter(l=>S.done[key(id,l.id)]).length;$("#uProg").style.width=(done/L.length*100)+"%";$("#uProgT").textContent=done+" / "+L.length+" دروس";
@@ -1025,7 +1025,11 @@ function showMoral(){
  $("#moral").classList.add("on");play("sfx_sparkle");setTimeout(()=>voice("v_tip"+(i+1),m.t),600);
  const b=$("#mOk");b.disabled=true;let s=3;b.textContent="اقرأها كويس.. "+s;const iv=setInterval(()=>{s--;if(s>0)b.textContent="اقرأها كويس.. "+s;else{clearInterval(iv);b.disabled=false;b.textContent="قريتها وهعمل بيها ✓"}},1000);
 }
-$("#mOk").addEventListener("click",()=>{tap();good();$("#moral").classList.remove("on");openUnit(curUnit)});
+$("#mOk").addEventListener("click",()=>{tap();play("sfx_correct",sGood);$("#moral").classList.remove("on");
+ const u=UNITS.find(x=>x.id===curUnit);
+ if(unitDone(u)){drawMap();show("s-map");window.scrollTo({top:0,behavior:"smooth"});voice("v_next","يلا بينا على المحطة الجاية");
+  const nx=UNITS.find(x=>x.n===u.n+1);if(nx)setTimeout(()=>{const g=document.querySelector('.st[data-id="'+nx.id+'"]');if(g)hoverUnit(nx.id,g);setTimeout(()=>hoverUnit(null),5000)},700)}
+ else{openUnit(curUnit);setTimeout(()=>voice("v_keda","تمام كده كمّل"),250)}});
 $("#mSay").addEventListener("click",()=>{const i=(S.mi-1+MORALS.length)%MORALS.length;voice("v_tip"+(i+1),MORALS[i].t)});
 let fwRun=false;
 function fireworks(ms){const cv=$("#fw"),c=cv.getContext("2d");cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;c.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
