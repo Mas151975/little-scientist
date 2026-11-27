@@ -3,10 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>رحلة العالِم الصغير | لعبة علوم الصف الرابع – Future Experts20</title>
+<title>رحلة العالِم الصغير | علوم الصف الرابع – Future Experts20</title>
 <meta name="description" content="لعبة تفاعلية مجانية لمنهج العلوم للصف الرابع الابتدائي – الترم الأول: 8 وحدات في رحلة على خريطة الوطن العربي، بتجارب وأصوات ونصايح وشهادة للبطل.">
-<meta property="og:title" content="رحلة العالِم الصغير">
-<meta property="og:description" content="لعبة علوم تفاعلية للصف الرابع الابتدائي من Future Experts20">
 <meta name="theme-color" content="#0b2a5c">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -361,7 +359,7 @@ img.gi{width:40px;height:40px;object-fit:contain}
 <div class="cprev"><img id="cImg" alt="الشهادة"></div>
 <p class="chint">على الموبايل: دوس على الشهادة مطوّلًا واختار «حفظ الصورة»</p>
 <div class="cbtns"><button class="cdl" id="cDl">⬇️ حمّل الشهادة</button><button class="cx" id="cClose">رجوع للخريطة</button></div></div></div>
-<div class="foot"><a href="https://www.future-experts20.com" target="_top" style="color:#ffd447;font-weight:800">future-experts20.com</a> · <button id="reset">ابدأ من الأول</button><label class="pv" hidden><input type="checkbox" id="prev"></label></div>
+<div class="foot"><a href="../../" style="color:#ffd447;font-weight:900">🏠 بوابة العالِم الصغير</a> · <a href="https://www.future-experts20.com" target="_top" style="color:#ffd447;font-weight:800">future-experts20.com</a> · <button id="reset">ابدأ من الأول</button><label class="pv" hidden><input type="checkbox" id="prev"></label></div>
 </div>
 
 <!-- glowing tip sticker -->
@@ -710,8 +708,8 @@ const CHRYS='<svg viewBox="0 0 60 90" width="64" height="86"><path d="M30 2 v10"
 
 /* ===== state ===== */
 let S={stars:0,done:{}};
-try{const v=JSON.parse(localStorage.getItem("ls_proto2")||"null");if(v)S=v}catch(e){}
-const save=()=>{try{localStorage.setItem("ls_proto2",JSON.stringify(S))}catch(e){}};
+const SKEY="ls_sci4t1";try{const v=JSON.parse(localStorage.getItem(SKEY)||localStorage.getItem("ls_proto2")||"null");if(v)S=v}catch(e){}
+const save=()=>{try{S.total=Object.values(LESSONS).reduce((a,b)=>a+b.length,0);localStorage.setItem(SKEY,JSON.stringify(S))}catch(e){}};
 let soundOn=true,preview=false;
 
 /* ===== audio: real files go in AUDIO (name -> data URI); until then temporary sounds ===== */
@@ -826,7 +824,7 @@ let mist=0,prog=[0,1];
 function setProg(d,t){prog=[d,t];$("#prog").style.width=(t?d/t*100:0)+"%";$("#progT").textContent=d+" / "+t}
 function startLesson(l){curLesson=l;mist=0;$("#lT").textContent=l.t.replace(/^\S+\s/,"");$("#lI").innerHTML=pic(l);const B=$("#pbody");B.className="pbody t-"+l.type;
  ({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab})[l.type](l,B);show("s-play");setTimeout(()=>tip(l.intro,"يلا بينا! 🌍"),350)}
-function lessonDone(){const l=curLesson;voice("v_lesson_done","");S.done[key(curUnit,l.id)]=1;save();setTimeout(()=>finish(l),650)}
+function lessonDone(){const l=curLesson;S.done[key(curUnit,l.id)]=1;save();setTimeout(()=>finish(l),650)}
 
 /* --- sort --- */
 let sel=null;
@@ -1012,7 +1010,7 @@ function finish(l){
  $("#bdgE").innerHTML='<img class="mdl" src="'+IMG.medal+'" alt=""><span class="mdi">'+pic({img:l.badge[2]})+'</span>';
  $("#bdgK").textContent=uDone?"🏆 خلّصت الوحدة كلها 🏆":"🎉 إنجاز جديد 🎉";$("#bdgT").textContent=l.badge[0];$("#bdgS").textContent=uDone?"خلّصت كل دروس «"+u.name+"»! انت فعلًا من خبراء المستقبل":l.badge[1];
  const st=mist===0?3:mist<3?2:1;$("#bdgStars").innerHTML="⭐".repeat(st)+'<span class="dim">'+"⭐".repeat(3-st)+"</span>";
- $("#party").classList.add("on");setStars();const mc=$("#medChip");mc.classList.remove("pop");void mc.offsetWidth;mc.classList.add("pop");play("sfx_fanfare",sFanfare);setTimeout(()=>play("sfx_applause",()=>sApplause(uDone?4.5:3.2)),500);if(AUDIO.sfx_fireworks)setTimeout(()=>play("sfx_fireworks"),300);setTimeout(()=>voice("v_yay",""),700);setTimeout(()=>voice(uDone?"v_unit_done":"v_badge",uDone?"خلصت الوحدة كلها، انت فعلا من خبراء المستقبل":"مبروك، خدت ميدالية جديدة"),800);fireworks(uDone?8000:5200);
+ $("#party").classList.add("on");setStars();const mc=$("#medChip");mc.classList.remove("pop");void mc.offsetWidth;mc.classList.add("pop");play("sfx_fanfare",sFanfare);setTimeout(()=>play("sfx_applause",()=>sApplause(uDone?4.5:3.2)),500);if(AUDIO.sfx_fireworks)setTimeout(()=>play("sfx_fireworks"),300);{const ends=["v_badge","v_lesson_done"].filter(k=>AUDIO[k]);const vv=uDone?"v_unit_done":ends[(S.ec=(S.ec||0)+1)%ends.length];setTimeout(()=>{vStop();voice(vv,uDone?"خلصت الوحدة كلها، انت فعلا من خبراء المستقبل":"مبروك، خدت ميدالية جديدة")},700)}fireworks(uDone?8000:5200);
 }
 $("#bdgGo").addEventListener("click",()=>{tap();$("#party").classList.remove("on");stopFw();drawMap();showMoral()});
 /* ===== نصيحة البطل ===== */
@@ -1045,7 +1043,7 @@ function fireworks(ms){const cv=$("#fw"),c=cv.getContext("2d");cv.width=innerWid
 function stopFw(){fwRun=false;const cv=$("#fw");cv.getContext("2d").clearRect(0,0,cv.width,cv.height)}
 
 /* ===== wiring ===== */
-$("#start").addEventListener("click",()=>{ac();startMusic();tap();voice("v_welcome","أهلا بيك يا بطل، جاهز للرحلة؟");drawMap();show("s-map")});
+$("#start").addEventListener("click",()=>{drawMap();show("s-map");window.scrollTo(0,0);try{ac();startMusic();tap();voice("v_welcome","أهلا بيك يا بطل، جاهز للرحلة؟")}catch(x){}});
 $("#lBack").addEventListener("click",()=>{tap();openUnit(curUnit)});
 $("#uBack").addEventListener("click",()=>{tap();drawMap();show("s-map")});
 $("#snd").addEventListener("click",()=>{soundOn=!soundOn;if(!soundOn)vStop();mSet();$("#snd").textContent=soundOn?"🔊":"🔇";if(soundOn)sTap()});
@@ -1056,6 +1054,8 @@ $("#starImg").src=IMG.star;$("#medImg").src=IMG.medal;$("#foxImg").src=IMG.fenne
 $("#mus").classList.toggle("off",!mOn);
 $("#mus").addEventListener("click",()=>{mOn=!mOn;try{localStorage.setItem("ls_music",mOn?"1":"0")}catch(x){}$("#mus").classList.toggle("off",!mOn);ac();startMusic();mSet(.2)});
 /* ===== شهادة البطل ===== */
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
+
 function loadImg(src){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 async function drawCert(){
  const W=1600,H=1130,cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
