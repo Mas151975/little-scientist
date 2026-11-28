@@ -1,4 +1,10 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<!-- fe-ga -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ3SV1F29Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+gtag('config','G-PZ3SV1F29Y',{allow_google_signals:false,allow_ad_personalization_signals:false,section:'kids',game:'portal'});
+window.ga_ev=function(n,p){try{var o={game:'portal'};for(var k in p||{})o[k]=p[k];gtag('event',n,o);}catch(e){}};</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>بوابة العالِم الصغير | المناهج الدراسية بشكل لعبة – Future Experts20</title>
 <meta name="description" content="بوابة العالِم الصغير من Future Experts20: المناهج الدراسية للمرحلة الابتدائية في صورة ألعاب تفاعلية مجانية بالتجارب والأصوات والشهادات.">
 <meta name="theme-color" content="#0b2a5c">
@@ -68,4 +74,7 @@ function render(){
   ${p&&p.tot?`<div class="pr"><i style="width:${Math.round(p.md/p.tot*100)}%"></i></div><div class="st"><span><img src="${IMG.medal}" alt=""> ${p.md} من ${p.tot}</span><span><img src="${IMG.star}" alt=""> ${p.st}</span></div>`:""}
   <a class="go" href="${it.url||"#"}">${ready?(p&&p.md?"كمّل رحلتك ▶":"ابدأ اللعب ▶"):"🔒 قريبًا"}</a></div>`}).join("")}
 render();
-</script></body></html>
+</script><script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest(".tab,.go");if(!t||!window.ga_ev)return;
+if(t.classList.contains("tab"))ga_ev("grade_select",{grade:t.textContent.trim()});
+else{var c=t.closest(".card");ga_ev("game_open",{subject:c&&c.querySelector("h3")?c.querySelector("h3").textContent.trim():"",link:t.getAttribute("href")||""});}},true);</script>
+</body></html>
