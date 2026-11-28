@@ -313,6 +313,14 @@ img.gi{width:40px;height:40px;object-fit:contain}
 .qpic{position:relative;overflow:hidden}.qpic .qimg{position:absolute;left:12%;top:10%;width:76%;height:80%;object-fit:contain}
 .lbig{position:relative;overflow:hidden}.lbig img{position:absolute;left:15%;top:10%;width:70%;height:80%;max-width:none;max-height:none;object-fit:contain}
 .card img,.ocard img{object-fit:contain;max-width:100%}
+
+.nst .npin{filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}.nst .nnum{font:900 18px Cairo,sans-serif;fill:#fff;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.35);stroke-width:2px}
+.nst .nstar{font-size:12px;text-anchor:middle}.nst .nmasc{filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.nst.lock .nmasc{opacity:.45;filter:grayscale(.8)}
+.nst .tag rect{opacity:.93;stroke:#fff;stroke-width:2}.nst .tag .tn,.nst .tag .ts{fill:#fff}
+.nst:hover .npin,.nst:focus .npin{stroke:#ff7a00}.nst.cur .npin{animation:npul 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes npul{to{transform:scale(1.18)}}.nst .halo{fill:#ffd447;opacity:.5}.nst .nplanet{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}.nst.lock .nplanet{opacity:.55;filter:grayscale(.6)}
+.certTop{background:linear-gradient(#ffe27a,#f5b70f)!important;box-shadow:0 3px 0 #c48a05}
+
 </style>
 </head>
 <body>
@@ -322,7 +330,7 @@ img.gi{width:40px;height:40px;object-fit:contain}
   <div><b>العالِم الصغير</b><small>علوم رابعة · من Future Experts20</small></div>
   <span class="sp"></span>
   <span class="chip" aria-label="النجوم"><img class="sti" id="starImg" alt=""> <span id="stars">0</span></span><span class="chip" id="medChip" aria-label="الميداليات"><img class="sti" id="medImg" alt=""> <span id="meds">0</span></span>
-  <button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">🚪</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
+  <button class="ib certTop" id="certTop" aria-label="شهادتي" title="اطلع شهادتك باللي وصلتله">📜</button><button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">🚪</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
  </div>
 
  <!-- INTRO -->
@@ -369,7 +377,7 @@ img.gi{width:40px;height:40px;object-fit:contain}
 <label class="cname">اكتب اسمك يا بطل: <input id="cName" maxlength="28" placeholder="اسمك هنا"></label>
 <div class="cprev"><img id="cImg" alt="الشهادة"></div>
 <p class="chint">على الموبايل: دوس على الشهادة مطوّلًا واختار «حفظ الصورة»</p>
-<div class="cbtns"><button class="cdl" id="cDl">⬇️ حمّل الشهادة</button><button class="cx" id="cClose">رجوع للخريطة</button></div></div></div>
+<div class="cbtns"><button class="cdl" id="cDl">⬇️ حمّل الشهادة</button><button class="cx" id="cClose">رجوع ↩</button></div></div></div>
 <div class="foot"><a href="../../" style="color:#ffd447;font-weight:900">🏠 بوابة العالِم الصغير</a> · <a href="https://www.future-experts20.com" target="_top" style="color:#ffd447;font-weight:800">future-experts20.com</a> · <button id="reset">ابدأ من الأول</button><label class="pv" hidden><input type="checkbox" id="prev"></label></div>
 </div>
 
@@ -929,7 +937,12 @@ function drawMap(){
  const sea=SEAS.map(([t,x,y])=>`<text class="sl" x="${x}" y="${y}">${t}</text>`).join("");
  // trail between stations in unit order
  let trail="";for(let i=0;i<UNITS.length-1;i++){const a=UNITS[i],b=UNITS[i+1];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2-60;const dn=unitDone(a);trail+=`<path class="trail${dn?" done":""}" d="M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}"/>`}
- const st=UNITS.map(u=>{const lock=!unitOpen(u);const dn=unitDone(u);return `<g class="st${lock?" lock":""}${dn?" dn":""}" data-id="${u.id}" transform="translate(${u.x},${u.y})" tabindex="0" role="button" aria-label="${u.name}"><circle class="halo" r="34"/><circle class="pin" r="25"/><image href="${IMG[u.img]}" x="-24" y="-24" width="48" height="48" class="pimg"/>${lock?'<text class="lk" x="16" y="22">🔒</text>':dn?'<text class="lk" x="16" y="22">⭐</text>':""}<text class="pn" x="-19" y="-17">${u.n}</text><g class="tag" transform="translate(${u.tx||0},${u.up?-92:0})"><rect x="-74" y="27" width="148" height="38" rx="12"/><text class="tn" y="44">${u.n}. ${u.name}</text><text class="ts" y="59">${lock?(unitBuilt(u)?"خلّص الوحدة اللي قبلها":"قريبًا"):u.place}</text></g></g>`}).join("");
+ const COLS=["#e53935","#fb8c00","#fdd835","#43a047","#00acc1","#1e88e5","#8e24aa","#d81b60","#ff6f00","#3949ab","#00897b"];
+ const st=UNITS.map((u,k)=>{const lock=!unitOpen(u);const dn=unitDone(u);const isCur=!lock&&!dn&&UNITS.find(v=>unitOpen(v)&&!unitDone(v))===u;const col=lock?"#b9c2d0":COLS[k%COLS.length];const tg=u.up?-96:0;
+  return `<g class="st nst${lock?" lock":""}${dn?" dn":""}${isCur?" cur":""}" data-id="${u.id}" transform="translate(${u.x},${u.y})" tabindex="0" role="button" aria-label="${u.n}. ${u.name}">
+   ${isCur?'<circle class="halo" r="26"/>':""}<image href="${IMG.fennec}" x="12" y="-58" width="46" height="56" class="nmasc"/>
+   <g transform="translate(0,0)"><circle class="npin" r="16" fill="${col}" stroke="${dn?"#ffd447":"#fff"}" stroke-width="${dn?5:3.5}"/><text class="nnum" y="6">${u.n}</text>${dn?'<text class="nstar" x="13" y="-11">⭐</text>':lock?'<text class="nstar" x="13" y="-11">🔒</text>':""}</g>
+   <g class="tag" transform="translate(${u.tx||0},${tg})"><rect x="-74" y="27" width="148" height="38" rx="12" fill="${lock?"#5b6472":col}"/><text class="tn" y="44">${u.n}. ${u.name}</text><text class="ts" y="59">${lock?(unitBuilt(u)?"خلّص الوحدة اللي قبلها":"قريبًا"):u.place}</text></g></g>`}).join("");
  $("#map").innerHTML=`<defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a8fd0"/><stop offset="1" stop-color="#0d4f8a"/></linearGradient><pattern id="wv" width="60" height="22" patternUnits="userSpaceOnUse"><path d="M0 11 Q15 3 30 11 T60 11" fill="none" stroke="#ffffff" stroke-opacity=".10" stroke-width="2"/></pattern><linearGradient id="sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#f2b24a"/></linearGradient><linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ad0"/><stop offset="1" stop-color="#ff3d7f"/></linearGradient><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#062a4d" flood-opacity=".45"/></filter></defs>
  <rect x="-20" y="-20" width="1040" height="660" fill="url(#sea)"/><rect class="waves" x="-60" y="-20" width="1120" height="660" fill="url(#wv)"/>
  <path d="${MAP_LAND}" fill="#cfd8b8" opacity=".9"/><g filter="url(#sh)">${ar}</g><path d="${NILE}" class="nile"/>${sea}${lab}<g class="trails">${trail}</g>${st}`;
@@ -1251,7 +1264,7 @@ async function drawCert(){
  return cv.toDataURL("image/png")}
 async function openCert(){ga_ev("certificate_open");tap();$("#cName").value=S.name||"";$("#cert").classList.add("on");const u=await drawCert();$("#cImg").src=u}
 let cT=null;
-$("#certOpen").addEventListener("click",openCert);
+$("#certOpen").addEventListener("click",openCert);$("#certTop").addEventListener("click",openCert);
 $("#cName").addEventListener("input",()=>{S.name=$("#cName").value;save();clearTimeout(cT);cT=setTimeout(async()=>{const u=await drawCert();$("#cImg").src=u},350)});
 let dlNS;(window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null)).then(n=>dlNS=n).catch(()=>{});
 $("#cDl").addEventListener("click",async()=>{ga_ev("certificate_download");tap();const u=$("#cImg").src;if(!u)return;const fn="شهادة-العالم-الصغير-"+((S.name||"").trim()||"البطل").replace(/[\\/:*?"<>|]/g,"")+".png";
