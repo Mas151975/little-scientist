@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- fe-ga -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZ3SV1F29Y"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());
+gtag('config','G-PZ3SV1F29Y',{allow_google_signals:false,allow_ad_personalization_signals:false,section:'kids',game:'science-g5-t1'});
+window.ga_ev=function(n,p){try{var o={game:'science-g5-t1'};for(var k in p||{})o[k]=p[k];gtag('event',n,o);}catch(e){}};</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحلة العالِم الصغير | علوم الصف الخامس – Future Experts20</title>
@@ -895,7 +901,7 @@ let mist=0,prog=[0,1];
 function setProg(d,t){prog=[d,t];$("#prog").style.width=(t?d/t*100:0)+"%";$("#progT").textContent=d+" / "+t}
 function startLesson(l){curLesson=l;mist=0;$("#lT").textContent=l.t.replace(/^\S+\s/,"");$("#lI").innerHTML=pic(l);const B=$("#pbody");B.className="pbody t-"+l.type;
  ({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab})[l.type](l,B);show("s-play");setTimeout(()=>tip(l.intro,"يلا بينا! 🌍"),350)}
-function lessonDone(){const l=curLesson;S.done[key(curUnit,l.id)]=1;save();setTimeout(()=>finish(l),650)}
+function lessonDone(){const l=curLesson;S.done[key(curUnit,l.id)]=1;save();try{ga_ev("lesson_complete",{unit:curUnit,lesson:curUnit+"-"+l.id,lesson_title:l.t});const uu=UNITS.find(x=>x.id===curUnit);if(uu&&unitDone(uu))ga_ev("station_complete",{unit:curUnit,station:uu.name});if(UNITS.every(unitDone))ga_ev("journey_complete")}catch(e){}setTimeout(()=>finish(l),650)}
 
 /* --- sort --- */
 let sel=null;
@@ -1176,7 +1182,7 @@ function fireworks(ms){const cv=$("#fw"),c=cv.getContext("2d");cv.width=innerWid
 function stopFw(){fwRun=false;const cv=$("#fw");cv.getContext("2d").clearRect(0,0,cv.width,cv.height)}
 
 /* ===== wiring ===== */
-$("#start").addEventListener("click",()=>{drawMap();show("s-map");window.scrollTo(0,0);try{ac();startMusic();tap();voice("v_welcome","أهلا بيك يا بطل، جاهز للرحلة؟")}catch(x){}});
+$("#start").addEventListener("click",()=>{ga_ev("journey_start");drawMap();show("s-map");window.scrollTo(0,0);try{ac();startMusic();tap();voice("v_welcome","أهلا بيك يا بطل، جاهز للرحلة؟")}catch(x){}});
 $("#lBack").addEventListener("click",()=>{tap();openUnit(curUnit)});
 $("#uBack").addEventListener("click",()=>{tap();drawMap();show("s-map")});
 $("#snd").addEventListener("click",()=>{soundOn=!soundOn;if(!soundOn)vStop();mSet();$("#snd").textContent=soundOn?"🔊":"🔇";if(soundOn)sTap()});
@@ -1236,12 +1242,12 @@ async function drawCert(){
  x.save();x.translate(W-200,H-215);x.scale(.82,.82);const g=x.createRadialGradient(-20,-20,10,0,0,95);g.addColorStop(0,"#ffe9a0");g.addColorStop(1,"#c99012");x.fillStyle=g;x.beginPath();for(let k=0;k<32;k++){const r=k%2?86:98,a=k*Math.PI/16;x.lineTo(r*Math.cos(a),r*Math.sin(a))}x.fill();
  x.fillStyle="#fff6d5";x.beginPath();x.arc(0,0,64,0,7);x.fill();x.fillStyle="#9a6a00";x.font=F(900,24);x.fillText("العالِم",0,-6);x.fillText("الصغير",0,26);x.restore();
  return cv.toDataURL("image/png")}
-async function openCert(){tap();$("#cName").value=S.name||"";$("#cert").classList.add("on");const u=await drawCert();$("#cImg").src=u}
+async function openCert(){ga_ev("certificate_open");tap();$("#cName").value=S.name||"";$("#cert").classList.add("on");const u=await drawCert();$("#cImg").src=u}
 let cT=null;
 $("#certOpen").addEventListener("click",openCert);
 $("#cName").addEventListener("input",()=>{S.name=$("#cName").value;save();clearTimeout(cT);cT=setTimeout(async()=>{const u=await drawCert();$("#cImg").src=u},350)});
 let dlNS;(window.claude&&window.claude.use?window.claude.use("downloads"):Promise.resolve(null)).then(n=>dlNS=n).catch(()=>{});
-$("#cDl").addEventListener("click",async()=>{tap();const u=$("#cImg").src;if(!u)return;const fn="شهادة-العالم-الصغير-"+((S.name||"").trim()||"البطل").replace(/[\\/:*?"<>|]/g,"")+".png";
+$("#cDl").addEventListener("click",async()=>{ga_ev("certificate_download");tap();const u=$("#cImg").src;if(!u)return;const fn="شهادة-العالم-الصغير-"+((S.name||"").trim()||"البطل").replace(/[\\/:*?"<>|]/g,"")+".png";
  if(dlNS){try{const b=await (await fetch(u)).blob();await dlNS.save({filename:fn,data:b});$("#cDl").textContent="✅ اتحفظت!"}catch(err){if(err&&err.code==="declined")return;$("#cDl").textContent="دوس مطوّل على الشهادة واحفظها"}return}
  const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()});
 $("#cClose").addEventListener("click",()=>{tap();$("#cert").classList.remove("on")});
