@@ -353,6 +353,27 @@ img.gi{width:40px;height:40px;object-fit:contain}
 @keyframes npul{to{transform:scale(1.18)}}.nst .halo{fill:#ffd447;opacity:.5}.nst .nplanet{filter:drop-shadow(0 0 6px rgba(255,255,255,.35))}.nst.lock .nplanet{opacity:.55;filter:grayscale(.6)}
 .certTop{background:linear-gradient(#ffe27a,#f5b70f)!important;box-shadow:0 3px 0 #c48a05}
 
+
+#exitBtn{background:#e53935!important;border-color:#fff!important;color:#fff!important;font-weight:900;font-size:22px!important;box-shadow:0 3px 0 #9e1b19}
+#exitBtn:active{transform:translateY(2px);box-shadow:none}
+.lrcard{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 0 #ffe08a;max-width:720px;margin:0 auto}
+.lrhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.lrkind{background:#fff3c4;color:#8a5a00;font-weight:900;border-radius:99px;padding:4px 12px;font-size:14px}
+.lrdots{display:flex;gap:6px}.lrdots i{width:10px;height:10px;border-radius:50%;background:#d9dee8}.lrdots i.on{background:#f5b70f;transform:scale(1.3)}.lrdots i.dn{background:#2ecc71}
+.lrbody{display:flex;flex-direction:column;gap:10px;align-items:center}.lrimg{max-height:190px;max-width:90%;border-radius:16px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22)) saturate(1.2);animation:fadein .5s}
+.lremo{font-size:84px;line-height:1;animation:pop .5s}.lrtalk{display:flex;gap:10px;align-items:flex-end;width:100%}.lrguide{width:78px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.lrbub{flex:1;background:#fff8e1;border:3px solid #ffd447;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:18px;font-weight:800;line-height:1.8;white-space:pre-line;animation:fadein .5s}
+.lrgo{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:14px;font:900 19px Cairo,sans-serif;color:#fff;background:linear-gradient(#34d27a,#1fa85a);box-shadow:0 5px 0 #14783f;cursor:pointer}
+@media(max-width:640px){.lrguide{width:58px}.lrbub{font-size:16px}.lrimg{max-height:150px}}
+.lvb{display:inline-block;border-radius:99px;padding:2px 10px;margin-inline-end:6px;font-size:13px;font-weight:900;color:#fff}.lvb.lv1{background:#27ae60}.lvb.lv2{background:#f39c12}.lvb.lv3{background:#e74c3c}
+.fbov{position:fixed;inset:0;z-index:9999;background:rgba(5,15,40,.65);display:grid;place-items:center;padding:16px;animation:fadein .3s}
+.fbbox{background:#fff;border-radius:24px;padding:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fbbox h3{margin:6px 0;font:900 22px Cairo,sans-serif;color:#0b2a5c}.fbbox p{margin:0 0 12px;font-weight:800;color:#52607a}.fbimg{width:80px}
+.fbopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fbopts button{border:3px solid #e3e8f2;background:#f7f9fd;border-radius:16px;padding:10px 4px;font-size:34px;cursor:pointer}
+.fbopts button b{display:block;font:900 13px Cairo,sans-serif;color:#33415c;margin-top:4px}.fbopts button.on{border-color:#f5b70f;background:#fff6d8}
+.fbmore textarea{width:100%;min-height:80px;margin-top:10px;border:2px solid #d5deea;border-radius:12px;padding:8px;font:700 15px Cairo,sans-serif;box-sizing:border-box}
+.fbsend{margin-top:8px;width:100%;border:0;border-radius:14px;padding:11px;font:900 17px Cairo,sans-serif;color:#fff;background:#1fa85a;cursor:pointer}
+.fbskip{margin-top:10px;border:0;background:none;color:#7a8499;font:800 14px Cairo,sans-serif;text-decoration:underline;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -362,7 +383,7 @@ img.gi{width:40px;height:40px;object-fit:contain}
   <div><b>العالِم الصغير</b><small>علوم سادسة · من Future Experts20</small></div>
   <span class="sp"></span>
   <span class="chip" aria-label="النجوم"><img class="sti" id="starImg" alt=""> <span id="stars">0</span></span><span class="chip" id="medChip" aria-label="الميداليات"><img class="sti" id="medImg" alt=""> <span id="meds">0</span></span>
-  <button class="ib certTop" id="certTop" aria-label="شهادتي" title="اطلع شهادتك باللي وصلتله">📜</button><button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">🚪</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
+  <button class="ib certTop" id="certTop" aria-label="شهادتي" title="اطلع شهادتك باللي وصلتله">📜</button><button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">✕</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
  </div>
 
  <!-- INTRO -->
@@ -814,6 +835,104 @@ const MORALS=[
  {cat:"حب الوطن",img:"tip_watan",c:"#d0342c",t:"اجتهد في دروسك وأعمالك"},
  {cat:"حسن الخلق والصدق",img:"tip_akhlaq",c:"#1e6fd9",t:"لو أخطأت قول «أنا آسف»"}
 ];
+
+/* ===== علوم سادسة: كروت الشرح + أسئلة المستوى الصعب ===== */
+const LEARN={
+ u1:{
+  l1:[{say:"**الاحتراق** محتاج **هوا متجدد**. الشمعة في وعاء مقفول بتنطفي لأن الهوا جوه **بيُستهلك** ومفيش هوا جديد 🕯️",img:"jar_closed"},
+      {say:"لما نعمل **فتحة تحت وفتحة فوق**، الهوا الجديد بيدخل من تحت والقديم يخرج من فوق، فالشمعة تفضل والعة 🔥",img:"jar_open"}],
+  l2:[{say:"الهوا خليط غازات: **نيتروجين ≈ 78%** و**أكسجين ≈ 21%** و**ثاني أكسيد الكربون ≈ 0.04%** 🌬️",img:"gas_cyl"},
+      {say:"**الأكسجين** هو الغاز اللي **بيساعد على الاحتراق**، أما النيتروجين وثاني أكسيد الكربون فمابيساعدوش.",img:"incense"}],
+  l3:[{say:"بعد الاحتراق: **الأكسجين بيقل** و**ثاني أكسيد الكربون بيزيد** 📉📈",img:"jar_out"},
+      {say:"**ماء الجير الرائق** بيكشف ثاني أكسيد الكربون: لما يقابله **بيتعكّر** ويبقى أبيض لبني ⚪",img:"limewater"}]},
+ u2:{
+  l1:[{say:"في **الشهيق** بناخد هوا فيه أكسجين، وفي **الزفير** بنطلّع هوا فيه **ثاني أكسيد كربون أكتر** 😮‍💨",img:"boy_breathe"},
+      {say:"عشان كده لو نفخنا في **ماء الجير** بيتعكّر، وهوا الزفير كمان فيه **بخار مية** 💧",img:"boy_straw"}],
+  l2:[{say:"الهوا بيدخل من **الأنف** ← **القصبة الهوائية** ← **الرئتين** 🫁",img:"lungs"},
+      {say:"جوه الرئتين **حويصلات هوائية** صغيرة جدًا، حواليها أوعية دموية: الأكسجين يعدّي **للدم**، وCO₂ يخرج منه.",img:"alveoli"}]},
+ u3:{
+  l1:[{say:"الأكل بيمشي في **القناة الهضمية**: الفم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة ← الشرج 🍞",img:"digest"},
+      {say:"**الهضم** = تكسير الأكل لمواد بسيطة صغيرة الجسم يقدر **يمتصها**.",img:"stomach"}],
+  l2:[{say:"الهضم بيبدأ في **الفم**: الأسنان بتقطّع، و**اللعاب** بيبدأ يحوّل **النشا** لسكر 👄",img:"mouth"},
+      {say:"**محلول اليود** بيكشف النشا: **نشا + يود = أزرق غامق** 🔵",img:"iodine_tubes"}],
+  l3:[{say:"الغذاء المهضوم **بيتمتص** في **الأمعاء الدقيقة** ويدخل الدم 🩸",img:"villi"},
+      {say:"جدارها فيه **زغابات** زي الصوابع بتكبّر المساحة، و**الأمعاء الغليظة** بتمتص **المية**.",img:"villi"}]},
+ u4:{
+  l1:[{say:"**القلب** مضخة عضلية بتضخ **الدم** لكل الجسم ❤️ والدم بيوصّل **الأكسجين والغذاء**.",img:"heart"},
+      {say:"كل **نبضة** = ضخة. ووقت **الجري** النبض بيزيد لأن العضلات محتاجة أكسجين أكتر 🏃",img:"pulse"}],
+  l2:[{say:"**الكليتين** في الضهر، شكلهم زي حبة الفول، وبيصفّوا الدم من **الفضلات** زي الفلتر 🫘",img:"kidneys"},
+      {say:"الفضلات بتطلع **بول** يتجمع في **المثانة**، و**الجلد** كمان بيطلّع **عرق** فيه مية وأملاح 💧",img:"sweat"}],
+  l3:[{say:"أعضاء الجسم **بتشتغل مع بعض**: جهاز التنفس، والهضمي، والدوري، والإخراجي 🤝",img:"body_organs"},
+      {say:"مثلًا: الرئة بتجيب الأكسجين، والقلب بيوصّله، والكلية بتنضّف الدم من الفضلات.",img:"heart"}]},
+ u5:{
+  l1:[{say:"النبات **بيصنع غذاءه (النشا)** في الأوراق باستخدام **ضوء الشمس + مية + ثاني أكسيد الكربون**. ده **البناء الضوئي** ☀️",img:"leaf_foil"},
+      {say:"لو غطّينا جزء من الورقة، **مش هيتكوّن فيه نشا**، واليود هيثبت ده 🔵",img:"leaf_iodine"}],
+  l2:[{say:"في البناء الضوئي النبات **بياخد CO₂ ويطلّع أكسجين** 🌿",img:"plant_bag"},
+      {say:"والنبات كمان **بيتنفس ليل ونهار** زينا: بياخد أكسجين ويطلّع CO₂.",img:"plant_ok"}]},
+ u6:{
+  l1:[{say:"الجذور بتمتص المية، وجزء منها **بيخرج بخار** من فتحات صغيرة في الورقة اسمها **الثغور**. ده **النتح** 💧",img:"bag_leafy"},
+      {say:"النتح بيحصل أساسًا من **الأوراق**، عشان كده النبات من غير أوراق مابيعملش نتح تقريبًا.",img:"bag_bare"}],
+  l2:[{say:"المية بتمشي في **مسارات** جوه النبات: **الجذور ← الساق ← الأوراق** 🔴",img:"celery"},
+      {say:"لو حطينا النبات في **مية ملونة**، هنشوف اللون في الساق والأوراق، وقطاع الساق فيه **نقط ملونة**.",img:"stem_cut"}]},
+ u7:{
+  l1:[{say:"**السلسلة الغذائية** = مين بياكل مين. بتبدأ **دايمًا بالنبات** لأنه بيصنع غذاءه 🌱",img:"grass"},
+      {say:"السهم بيشاور على **اللي بياكل**: عشب ← جرادة ← ضفدعة ← تعبان ← نسر 🦅",img:"frog"}],
+  l2:[{say:"**آكلات العشب** بتاكل نباتات زي الجراد، و**آكلات اللحوم** بتاكل حيوانات زي الأسد 🦁",img:"lion"},
+      {say:"كل حلقة في السلسلة مهمة، لو حلقة اختفت **التوازن بيختل**.",img:"locust"}],
+  l3:[{say:"الكائنات مربوطة كمان بـ**الهوا**: الحيوانات بتاخد الأكسجين، والنبات بياخد CO₂ ويطلّع أكسجين 🔄",img:"boy_breathe"},
+      {say:"و**المية** بتدور: تبخر من النيل ونتح من النبات ← سحب ← مطر 🌧️",img:"plant_ok"}]},
+ u8:{
+  l1:[{say:"في **نهر النيل**: الطحالب ← البلطي ← قشر البياض ← **التمساح** في القمة 🐊",img:"croc"},
+      {say:"السلسلة **بتبدأ بالنباتات المائية** زي الطحالب.",img:"algae"}],
+  l2:[{say:"في **الصحرا**: الشجيرات ← اليربوع ← الأفعى ← **ثعلب الفنك** 🦊",img:"fennec_d"},
+      {say:"حتى في الصحرا اللي نباتاتها قليلة، السلسلة **بتبدأ بالنبات**.",img:"shrubs"}],
+  l3:[{say:"كل كائن عايش في **بيئة** تناسبه: النيل بيئة **مائية**، والصحرا بيئة **جافة** 🏜️🌊",img:"papyrus"},
+      {say:"البردي والتمساح والبلطي في **النيل**، واليربوع والأفعى والنسر المصري في **الصحرا**.",img:"vulture"}]},
+ u9:{
+  l1:[{say:"**ورقة عباد الشمس** بتفرّق بين المحاليل: 🔴 **حمضي** يحوّل الأزرق لأحمر، 🔵 **قلوي** يحوّل الأحمر لأزرق.",img:"litmus"},
+      {say:"⚪ **المتعادل** مابيغيرش أي ورقة. الليمون والخل **حمضيين**، والصابون **قلوي**، والماء المالح **متعادل**.",img:"lemon_vinegar"}],
+  l2:[{say:"لما **نبخّر** المحلول: المواد **الصلبة** الذايبة (زي الملح) **بتفضل** في الطبق 🧂",img:"evap_heat"},
+      {say:"أما **الغازات** الذايبة (زي اللي في المياه الغازية) **بتطير** ومايفضلش حاجة. ⚠️ ومانقرّبش وشنا من الطبق السخن!",img:"evap_powder"}]},
+ u10:{
+  l1:[{say:"**حمض الهيدروكلوريك المخفف** بيذيب بعض **الفلزات** زي **الألومنيوم والحديد** وبتطلع **فقاعات غاز** 🫧",img:"tube_al"},
+      {say:"⚠️ مع الأحماض لازم **نظارة الأمان** دايمًا، والمية العادية مابتذيبش الفلز.",img:"goggles"}],
+  l2:[{say:"لما نبخّر السائل اللي داب فيه الألومنيوم بيفضل **مسحوق أبيض مش لامع** ⚪",img:"evap_powder"},
+      {say:"المسحوق ده **مادة جديدة** خواصها مختلفة (مابتعملش فقاعات في الحمض).. ده **تغير كيميائي** 🔬",img:"tubes_rack"}]}
+};
+const HARD={
+ u1:[{q:"شمعتين في وعائين متساويين: واحد فيه **أكسجين نقي** والتاني **هوا عادي**. أنهي شمعة لهبها أقوى؟",a:["اللي في الأكسجين النقي","اللي في الهوا العادي","زي بعض"],ok:0,tip:"الهوا العادي فيه **21%** أكسجين بس، فالأكسجين النقي بيخلي الاحتراق **أقوى** 🔥",img:"gas_cyl"},
+     {q:"ليه بنطفي الحريقة الصغيرة بـ**بطانية**؟",a:["بتمنع وصول الهوا (الأكسجين)","بتبرّد النار بس","بتزوّد الأكسجين"],ok:0,tip:"من غير **أكسجين** الاحتراق مايقدرش يستمر.",img:"jar_closed"},
+     {q:"ماء الجير اتعكّر بعد ما شمعة اتحرقت في الوعاء. ده دليل إن..",a:["ثاني أكسيد الكربون زاد","الأكسجين زاد","النيتروجين اختفى"],ok:0,tip:"ماء الجير **بيكشف CO₂** اللي بيزيد بعد الاحتراق.",img:"limewater"}],
+ u2:[{q:"ليه التنفس بيبقى أسرع بعد الجري؟",a:["الجسم محتاج أكسجين أكتر ويطلّع CO₂ أكتر","الرئتين بتصغر","الهوا بيقل"],ok:0,tip:"العضلات وقت المجهود **محتاجة أكسجين أكتر** 🏃",img:"lungs"},
+     {q:"الحويصلات الهوائية كتير جدًا وجدرانها رفيعة. ده بيساعد في..",a:["تبادل الغازات بسرعة","هضم الأكل","ضخ الدم"],ok:0,tip:"المساحة الكبيرة والجدران الرفيعة = **تبادل غازات أسرع**.",img:"alveoli"},
+     {q:"الكيس اللي زفرنا فيه **اتغبّش** من جوه. ده بيثبت إن الزفير فيه..",a:["بخار مية","أكسجين نقي","نيتروجين بس"],ok:0,tip:"هوا الزفير فيه **بخار مية** بيتكثف على الكيس 💧",img:"bag_breath"}],
+ u3:[{q:"عيش اتمضغ كويس في الفم. لو حطينا عليه يود، اللون غالبًا..",a:["مش هيبقى أزرق غامق قوي","هيبقى أزرق غامق جدًا","هيبقى أحمر"],ok:0,tip:"**اللعاب** بيحوّل النشا لسكر، فالأزرق بيقل.",img:"bread"},
+     {q:"لو الأمعاء الدقيقة **مافيهاش زغابات**، إيه اللي هيقل؟",a:["امتصاص الغذاء","المضغ","التنفس"],ok:0,tip:"الزغابات بتكبّر **مساحة الامتصاص**.",img:"villi"},
+     {q:"رتّب: المعدة – الفم – الأمعاء الدقيقة – المريء",a:["الفم ← المريء ← المعدة ← الأمعاء الدقيقة","المعدة ← الفم ← المريء ← الأمعاء","المريء ← الفم ← الأمعاء ← المعدة"],ok:0,tip:"**الفم ← المريء ← المعدة ← الأمعاء الدقيقة** ✅",img:"digest"}],
+ u4:[{q:"الدم اللي خارج من **الرئتين** رايح للقلب يكون..",a:["غني بالأكسجين","غني بثاني أكسيد الكربون","مفيهوش غازات"],ok:0,tip:"الدم بياخد **الأكسجين من الرئتين** والقلب يضخه للجسم.",img:"heart"},
+     {q:"شخص بيشرب **مية قليلة جدًا** كل يوم. أكتر عضو هيتعب..",a:["الكلى","المخ","العضلات بس"],ok:0,tip:"الكلى محتاجة **مية كفاية** عشان تصفّي الدم كويس 💧",img:"kidneys"},
+     {q:"في الصيف بنعرق أكتر. العرق بيساعد في..",a:["تبريد الجسم والتخلص من أملاح ومية","زيادة حرارة الجسم","الهضم"],ok:0,tip:"العرق **بيبرّد الجسم** وبيطلّع فضلات.",img:"sweat"}],
+ u5:[{q:"ورقة اتغطى نصها **بقصدير** واتسابت في الشمس. بعد اليود..",a:["الجزء المكشوف بس أزرق","الورقة كلها أزرق","مفيش أي أزرق"],ok:0,tip:"الجزء المكشوف أخد **ضوء** فعمل **نشا** 🔵",img:"leaf_iodine"},
+     {q:"أوضة فيها نباتات كتير ومقفولة **بالليل**. الأكسجين فيها..",a:["بيقل شوية لأن النبات بيتنفس","بيزيد جدًا","مش بيتغير"],ok:0,tip:"بالليل مفيش بناء ضوئي، والنبات **بيتنفس** بس.",img:"plant_ok"},
+     {q:"البناء الضوئي محتاج كل دول **ما عدا**..",a:["الأكسجين","ضوء الشمس","ثاني أكسيد الكربون"],ok:0,tip:"الأكسجين **ناتج** من البناء الضوئي مش مادة محتاجها.",img:"plant_bag"}],
+ u6:[{q:"نبات في الشمس ونبات في الضل. أنهي **نتحه أكتر**؟",a:["اللي في الشمس","اللي في الضل","زي بعض"],ok:0,tip:"الحرارة **بتزوّد التبخر** من الثغور ☀️",img:"bag_leafy"},
+     {q:"قطعنا ساق نبات حطيناه في مية حمرا. النقط الحمرا في القطاع هي..",a:["مسارات نقل المية","بذور","حبوب لقاح"],ok:0,tip:"اللون بيورّينا **مسارات نقل المية** 🔴",img:"stem_cut"},
+     {q:"نبات اتنقل وجذوره اتقطعت كتير. ليه بيدبل؟",a:["مش قادر يمتص مية كفاية للنتح","عشان الضوء زاد","عشان الورق كتير"],ok:0,tip:"المية اللي بتخرج بالنتح **أكتر** من اللي بيمتصها.",img:"plant_wilt"}],
+ u7:[{q:"لو **الضفادع** اختفت من السلسلة (عشب ← جراد ← ضفدعة ← تعبان)..",a:["الجراد هيزيد والتعابين هتقل","الجراد هيقل","مفيش تأثير"],ok:0,tip:"مفيش حد ياكل الجراد فـ**يزيد**، والتعابين أكلها **يقل**.",img:"frog"},
+     {q:"ليه السلسلة الغذائية **مابتبدأش بحيوان**؟",a:["لأن النبات هو اللي بيصنع غذاءه بنفسه","لأن الحيوانات كبيرة","لأن النبات مابيتاكلش"],ok:0,tip:"النبات **منتج** بيصنع غذاءه من ضوء الشمس 🌱",img:"grass"},
+     {q:"الأسد بياكل الحمار الوحشي اللي بياكل العشب. الأسد..",a:["آكل لحوم","آكل عشب","منتج"],ok:0,tip:"الأسد **آكل لحوم** 🦁",img:"lion"}],
+ u8:[{q:"لو **البلطي** قلّ جدًا في النيل..",a:["قشر البياض والتمساح أكلهم هيقل","الطحالب هتختفي","التمساح هيزيد"],ok:0,tip:"اللي بياكلوا البلطي **أكلهم يقل**، والطحالب ممكن **تزيد**.",img:"tilapia"},
+     {q:"أنهي كائن من **الصحرا** وبياكل لحوم؟",a:["الأفعى","اليربوع","الشجيرات"],ok:0,tip:"الأفعى **بتاكل اليربوع** 🐍",img:"viper"},
+     {q:"ليه نباتات الصحرا **قليلة** والحيوانات قليلة كمان؟",a:["المية قليلة فالغذاء قليل","الشمس قليلة","الهوا قليل"],ok:0,tip:"المية القليلة = نباتات قليلة = **غذاء قليل** لباقي السلسلة.",img:"shrubs"}],
+ u9:[{q:"محلول غيّر الورقة **الحمرا لزرقا**، وبعد التبخير **فضل مسحوق أبيض**. ده غالبًا..",a:["محلول صودا الخبز","مياه غازية","خل"],ok:0,tip:"قلوي (أحمر ← أزرق) + فضل صلب ← **صودا الخبز** 🥄",img:"evap_powder"},
+     {q:"المياه الغازية **حمضية** ومابيفضلش منها حاجة بعد التبخير. ليه؟",a:["اللي دايب فيها غاز بيطير","فيها ملح كتير","بتتجمد"],ok:0,tip:"غاز **CO₂** الذايب بيطير مع التسخين 🫧",img:"evap_heat"},
+     {q:"محلول **مابيغيرش** لون أي ورقة عباد شمس. نوعه..",a:["متعادل","حمضي","قلوي"],ok:0,tip:"زي **الماء المالح** والمية بالسكر ⚪",img:"litmus"}],
+ u10:[{q:"حطينا **نحاس** في حمض الهيدروكلوريك المخفف ومطلعش فقاعات. نستنتج..",a:["مش كل الفلزات بتدوب في الحمض ده","النحاس اختفى","الحمض اتحول مية"],ok:0,tip:"الحمض المخفف بيذيب **بعض** الفلزات زي الألومنيوم والحديد، مش كلها.",img:"tubes_rack"},
+     {q:"المسحوق الأبيض اللي فضل بعد التبخير **مابيعملش فقاعات** في الحمض. ده دليل على..",a:["تكوين مادة جديدة (تغير كيميائي)","إن الألومنيوم رجع زي ما هو","إن الحمض ضعيف"],ok:0,tip:"المادة الجديدة **خواصها مختلفة** ← **تغير كيميائي** 🔬",img:"evap_powder"},
+     {q:"ليه **مانخزّنش** الخل أو الليمون في أواني ألومنيوم فترة طويلة؟",a:["الحمض ممكن يتفاعل مع الألومنيوم","الألومنيوم بيسخن","عشان اللون"],ok:0,tip:"الأحماض **بتتفاعل** مع بعض الفلزات زي الألومنيوم ⚠️",img:"tube_al"}]
+};
+(function(){for(const [u,o] of Object.entries(LEARN))for(const [id,c] of Object.entries(o)){const l=(LESSONS[u]||[]).find(x=>x.id===id);if(l)l.learn=c}
+ for(const [u,qs] of Object.entries(HARD)){const l=(LESSONS[u]||[]).find(x=>x.id==="r");if(!l)continue;l.tiered=1;const n=l.qs.length;l.qs.forEach((q,k)=>{q.lv=q.lv||(k<Math.ceil(n/2)?1:2)});qs.forEach(q=>{q.lv=3;l.qs.push(q)})}})();
 </script>
 <script>{
 const $=s=>document.querySelector(s);
@@ -946,7 +1065,7 @@ function openUnit(id){const u=UNITS.find(x=>x.id===id);hoverUnit(null);
 let mist=0,prog=[0,1];
 function setProg(d,t){prog=[d,t];$("#prog").style.width=(t?d/t*100:0)+"%";$("#progT").textContent=d+" / "+t}
 function startLesson(l){curLesson=l;mist=0;$("#lT").textContent=l.t.replace(/^\S+\s/,"");$("#lI").innerHTML=pic(l);const B=$("#pbody");B.className="pbody t-"+l.type;
- ({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab})[l.type](l,B);show("s-play");setTimeout(()=>tip(l.intro,"يلا بينا! 🌍"),350)}
+ {const RUN=()=>({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab})[l.type](l,B);(l.learn&&l.learn.length)?runLearn(l,B,RUN):RUN()}show("s-play");setTimeout(()=>tip(l.intro+(l.tiered?TIERINTRO:""),"يلا بينا! 🌍"),350)}
 function lessonDone(){const l=curLesson;S.done[key(curUnit,l.id)]=1;save();try{ga_ev("lesson_complete",{unit:curUnit,lesson:curUnit+"-"+l.id,lesson_title:l.t});const uu=UNITS.find(x=>x.id===curUnit);if(uu&&unitDone(uu))ga_ev("station_complete",{unit:curUnit,station:uu.name});if(UNITS.every(unitDone))ga_ev("journey_complete")}catch(e){}setTimeout(()=>finish(l),650)}
 
 /* --- sort --- */
@@ -969,11 +1088,11 @@ function dragify(b,B,place){let sx=null,sy,gh=null,moved=false;
  b.addEventListener("pointercancel",()=>{sx=null;gh&&gh.remove();gh=null})}
 
 /* --- quiz --- */
-function runQuiz(l,B){let i=0;setProg(0,l.qs.length);
+function runQuiz(l,B){let i=0;const rec=[];if(l.tiered)l.qs=l.qs.slice().sort((a,b)=>(a.lv||1)-(b.lv||1));setProg(0,l.qs.length);
  const q=()=>{const Q=l.qs[i];const order=shuffle(Q.a.map((a,k)=>k));
-  B.innerHTML=`<div class="qcard"><div class="qpic">${pic(Q,"qimg")}</div><div class="qbox"><div class="qn">سؤال ${i+1} من ${l.qs.length}</div><p class="qq">${bold(Q.q)}</p><div class="qa">${order.map(k=>`<button class="opt" data-k="${k}">${Q.a[k]}</button>`).join("")}</div></div></div>`;
+  B.innerHTML=`<div class="qcard"><div class="qpic">${pic(Q,"qimg")}</div><div class="qbox"><div class="qn">${l.tiered?`<span class="lvb lv${Q.lv||1}">${LVN[Q.lv||1]}</span>`:""}سؤال ${i+1} من ${l.qs.length}</div><p class="qq">${bold(Q.q)}</p><div class="qa">${order.map(k=>`<button class="opt" data-k="${k}">${Q.a[k]}</button>`).join("")}</div></div></div>`;
   let first=true;
-  B.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===Q.ok){o.classList.add("good");good();cheer(o);S.stars+=first?2:1;setStars();save();B.querySelectorAll(".opt").forEach(x=>x.disabled=true);setProg(i+1,l.qs.length);setTimeout(()=>tip(Q.tip,"معلومة مضيئة ✨",()=>{i++;i<l.qs.length?q():lessonDone()}),600)}else{first=false;mist++;o.classList.add("bad");o.disabled=true;bad()}}))};
+  B.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===Q.ok){o.classList.add("good");good();cheer(o);if(l.tiered)rec.push({lv:Q.lv||1,first});S.stars+=first?2:1;setStars();save();B.querySelectorAll(".opt").forEach(x=>x.disabled=true);setProg(i+1,l.qs.length);setTimeout(()=>tip(Q.tip,"معلومة مضيئة ✨",()=>{i++;if(i<l.qs.length)q();else{if(l.tiered)saveTier(calcTier(rec));lessonDone()}}),600)}else{first=false;mist++;o.classList.add("bad");o.disabled=true;bad()}}))};
  q()}
 
 /* --- order --- */
@@ -1002,6 +1121,41 @@ function runHot(l,B){let solved=0;setProg(0,l.spots.length);
  B.querySelectorAll(".spot").forEach(btn=>btn.addEventListener("click",()=>{const s=l.spots[+btn.dataset.i];if(btn.classList.contains("ok"))return;tap();
   $("#fqQ").textContent=s.q;$("#fqA").innerHTML=s.a.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join("");$("#fq").classList.add("on");$("#fq").scrollIntoView({behavior:"smooth",block:"nearest"});
   document.querySelectorAll("#fqA .opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===s.ok){o.classList.add("good");good();cheer(o);btn.classList.add("ok");S.stars+=2;setStars();save();solved++;setProg(solved,l.spots.length);setTimeout(()=>{$("#fq").classList.remove("on");tip(s.tip,"معلومة مضيئة ✨",()=>{if(solved===l.spots.length)lessonDone()})},650)}else{mist++;o.classList.add("bad");o.disabled=true;bad()}}))}))}
+
+/* ===== مشترك: كروت الشرح قبل الدرس + مستويات المراجعة والميداليات + استطلاع الرأي ===== */
+/* --- كروت الشرح --- */
+function runLearn(l,B,cb){let i=0;const C=l.learn,n=C.length;
+ const show=()=>{const c=C[i];const im=c.img&&IMG[c.img]?`<img class="lrimg" src="${IMG[c.img]}" alt="">`:c.e?`<div class="lremo">${c.e}</div>`:"";
+  B.innerHTML=`<div class="lrcard"><div class="lrhead"><span class="lrkind">💡 فكرة الدرس</span><span class="lrdots">${C.map((x,k)=>`<i class="${k===i?"on":k<i?"dn":""}"></i>`).join("")}</span></div>
+   <div class="lrbody">${im}<div class="lrtalk"><img class="lrguide" src="${IMG.fennec}" alt=""><div class="lrbub">${bold(c.say)}</div></div></div>
+   <button class="lrgo">${i<n-1?"التالي ⬅":"فهمت ✓ يلا للأسئلة 🚀"}</button></div>`;
+  B.querySelector(".lrgo").addEventListener("click",()=>{tap();i++;i<n?show():cb()})};
+ setProg(0,1);show()}
+/* --- مستويات المراجعة --- */
+const LVN={1:"⭐ مستوى سهل",2:"⭐⭐ مستوى متوسط",3:"⭐⭐⭐ مستوى صعب"};
+let TIER=null;
+const TIERINTRO="\n\n🎯 المراجعة فيها **3 مستويات**: ⭐ سهل ← ⭐⭐ متوسط ← ⭐⭐⭐ صعب\n🥇 **الدهب** للي يجاوب صح **من أول مرة** حتى في الصعب!";
+function calcTier(rec){/* rec: [{lv,first}] */const n=rec.length,ok=rec.filter(r=>r.first).length;const h=rec.filter(r=>r.lv===3),hok=h.filter(r=>r.first).length;
+ const em=rec.filter(r=>r.lv<3),emok=em.filter(r=>r.first).length;
+ if(ok/n>=.8&&(!h.length||hok/h.length>=.66))return "g";if(!em.length||emok/em.length>=.7)return "s";return "b"}
+function saveTier(t){const k=key(curUnit,curLesson.id);S.tier=S.tier||{};const rank={b:1,s:2,g:3};if(!S.tier[k]||rank[t]>rank[S.tier[k]])S.tier[k]=t;save();TIER=t;try{window.ga_ev&&ga_ev("review_medal",{unit:curUnit,tier:t})}catch(e){}}
+const TIERTXT={g:["🥇 ميدالية ذهبية!","جاوبت صح من أول مرة حتى في المستوى الصعب.. انت بطل حقيقي 🏆"],s:["🥈 ميدالية فضية!","شغل ممتاز! عايز الدهب؟ عيد المراجعة وجاوب صح من أول مرة في المستوى الصعب 💪"],b:["🥉 ميدالية برونزية!","برافو إنك خلّصت المراجعة! عيدها تاني وركّز عشان تاخد الفضة والدهب ✨"]};
+/* --- استطلاع الرأي --- */
+const FB_FORM=window.FB_FORM||{url:"https://docs.google.com/forms/d/e/1FAIpQLSezwqcspKr5iljzm-Tkn9iAM0NkLxm0ZNzLeAIgmFksR_pyaQ/formResponse",e1:"entry.1338566914",e2:"entry.5978107",e3:"entry.1248824725"};
+const FB_LAB={love:"😍 حلوة جدًا",ok:"🙂 كويسة",improve:"🤔 محتاجة تتحسن"};
+function sendFb(choice,comment,page){try{window.ga_ev&&ga_ev("feedback",{choice,page})}catch(e){}
+ if(FB_FORM.url){try{const f=new URLSearchParams();f.append(FB_FORM.e1,FB_LAB[choice]||choice);if(comment)f.append(FB_FORM.e2,comment);f.append(FB_FORM.e3,page);fetch(FB_FORM.url,{method:"POST",mode:"no-cors",body:f}).catch(()=>{})}catch(e){}}}
+function askFeedback(page,then){let seen=false;try{seen=localStorage.getItem("fe_fb_"+page)||sessionStorage.getItem("fe_fb_skip")}catch(e){}
+ if(seen){then&&then();return}
+ const ov=document.createElement("div");ov.className="fbov";ov.innerHTML=`<div class="fbbox"><img src="${IMG.fennec}" alt="" class="fbimg"><h3>قبل ما تمشي.. قولنا رأيك 💬</h3><p>اللعبة عجبتك؟</p>
+  <div class="fbopts"><button data-c="love">😍<b>حلوة جدًا</b></button><button data-c="ok">🙂<b>كويسة</b></button><button data-c="improve">🤔<b>محتاجة تتحسن</b></button></div>
+  <div class="fbmore" hidden><textarea maxlength="500" placeholder="اكتب رأيك أو اقتراحك هنا (اختياري)"></textarea><button class="fbsend">ابعت ✓</button></div>
+  <button class="fbskip">مش دلوقتي</button></div>`;
+ document.body.appendChild(ov);const close=()=>{ov.remove();then&&then()};const mark=()=>{try{localStorage.setItem("fe_fb_"+page,"1")}catch(e){}};
+ let ch=null;ov.querySelectorAll(".fbopts button").forEach(b=>b.addEventListener("click",()=>{ch=b.dataset.c;ov.querySelectorAll(".fbopts button").forEach(x=>x.classList.toggle("on",x===b));
+  if(ch==="improve"){ov.querySelector(".fbmore").hidden=false;ov.querySelector("textarea").focus()}else{mark();sendFb(ch,"",page);ov.querySelector(".fbbox").innerHTML=`<h3>شكرًا يا بطل 💛</h3><p>رأيك وصل!</p>`;setTimeout(close,1100)}}));
+ ov.querySelector(".fbsend").addEventListener("click",()=>{mark();sendFb(ch||"improve",ov.querySelector("textarea").value.trim().slice(0,500),page);ov.querySelector(".fbbox").innerHTML=`<h3>شكرًا يا بطل 💛</h3><p>هنشتغل على اقتراحك!</p>`;setTimeout(close,1300)});
+ ov.querySelector(".fbskip").addEventListener("click",()=>{try{sessionStorage.setItem("fe_fb_skip","1")}catch(e){}close()})}
 
 /* ===== معامل التجارب (lab) – الوحدات 4 إلى 8 ===== */
 const im=(k,x,y,w,h,ex="")=>`<image href="${IMG[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" ${ex}/>`;
@@ -1307,6 +1461,7 @@ function finish(l){
  const u=UNITS.find(x=>x.id===curUnit);const uDone=unitDone(u);
  $("#bdgE").innerHTML='<img class="mdl" src="'+IMG.medal+'" alt=""><span class="mdi">'+pic({img:l.badge[2]})+'</span>';
  $("#bdgK").textContent=uDone?"🏆 خلّصت الوحدة كلها 🏆":"🎉 إنجاز جديد 🎉";$("#bdgT").textContent=l.badge[0];$("#bdgS").textContent=uDone?"خلّصت كل دروس «"+u.name+"»! انت فعلًا من خبراء المستقبل":l.badge[1];
+ if(TIER){$("#bdgK").textContent=TIERTXT[TIER][0];$("#bdgS").textContent=TIERTXT[TIER][1];TIER=null}
  const st=mist===0?3:mist<3?2:1;$("#bdgStars").innerHTML="⭐".repeat(st)+'<span class="dim">'+"⭐".repeat(3-st)+"</span>";
  $("#party").classList.add("on");setStars();const mc=$("#medChip");mc.classList.remove("pop");void mc.offsetWidth;mc.classList.add("pop");play("sfx_fanfare",sFanfare);setTimeout(()=>play("sfx_applause",()=>sApplause(uDone?4.5:3.2)),500);if(AUDIO.sfx_fireworks)setTimeout(()=>play("sfx_fireworks"),300);{const ends=["v_badge","v_lesson_done"].filter(k=>AUDIO[k]);const vv=uDone?"v_unit_done":ends[(S.ec=(S.ec||0)+1)%ends.length];setTimeout(()=>{vStop();voice(vv,uDone?"خلصت الوحدة كلها، انت فعلا من خبراء المستقبل":"مبروك، خدت ميدالية جديدة")},700)}fireworks(uDone?8000:5200);
 }
@@ -1389,8 +1544,9 @@ async function drawCert(){
  const box=async(cx,img,num,lbl,col)=>{x.fillStyle="#fff";x.beginPath();x.roundRect(cx-210,600,420,170,85);x.fill();x.lineWidth=6;x.strokeStyle=col;x.stroke();
   if(img)x.drawImage(img,cx+78,625,120,120);x.fillStyle=col;x.font=F(900,84);x.fillText(String(num),cx-50,715);x.fillStyle="#33415c";x.font=F(800,30);x.fillText(lbl,cx-50,755)};
  await box(W/2+260,md,meds,meds===1?"ميدالية":"ميدالية",'#d4a017');await box(W/2-260,st,S.stars,"نجمة","#f39c12");
+ {const T=Object.values(S.tier||{});if(T.length){const c=t=>T.filter(x=>x===t).length;x.font=F(800,24);x.fillStyle="#7a5a00";x.fillText("ميداليات المراجعة:  🥇 "+c("g")+"   🥈 "+c("s")+"   🥉 "+c("b"),W/2,798)}}
  // stations
- x.font=F(800,24);x.fillStyle="#0b2a5c";x.fillText("محطات الرحلة",W/2,822);
+ x.font=F(800,24);x.fillStyle="#0b2a5c";x.fillText("محطات الرحلة",W/2,830);
  for(let i=0;i<UNITS.length;i++){const u=UNITS[i],cx=W/2+((UNITS.length-1)/2-i)*110,dn=unitDone(u);const im=await loadImg(IMG[u.img]);
   x.save();x.beginPath();x.arc(cx,880,44,0,7);x.fillStyle=dn?"#fff7d6":"#e9edf4";x.fill();x.lineWidth=5;x.strokeStyle=dn?"#d4a017":"#b8c0cc";x.stroke();x.clip();x.globalAlpha=dn?1:.28;if(im)x.drawImage(im,cx-40,840,80,80);x.restore();
   if(dn){x.font=F(900,26);x.fillText("⭐",cx+34,850)}}
@@ -1410,7 +1566,7 @@ $("#cDl").addEventListener("click",async()=>{ga_ev("certificate_download");tap()
  if(dlNS){try{const b=await (await fetch(u)).blob();await dlNS.save({filename:fn,data:b});$("#cDl").textContent="✅ اتحفظت!"}catch(err){if(err&&err.code==="declined")return;$("#cDl").textContent="دوس مطوّل على الشهادة واحفظها"}return}
  const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()});
 $("#cClose").addEventListener("click",()=>{tap();$("#cert").classList.remove("on")});
-$("#exitBtn").addEventListener("click",()=>{tap();save();vStop();setTimeout(()=>{location.href=window.EXIT_URL||"../../"},150)});
+$("#exitBtn").addEventListener("click",()=>{tap();save();vStop();askFeedback("science-g6-t1",()=>setTimeout(()=>{location.href=window.EXIT_URL||"../../"},150))});
 drawMap();
 }
 </script>
