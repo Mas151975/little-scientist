@@ -401,6 +401,27 @@ img.gi{width:40px;height:40px;object-fit:contain}
 .certTop{background:linear-gradient(#ffe27a,#f5b70f)!important;box-shadow:0 3px 0 #c48a05}
 
 
+
+#exitBtn{background:#e53935!important;border-color:#fff!important;color:#fff!important;font-weight:900;font-size:22px!important;box-shadow:0 3px 0 #9e1b19}
+#exitBtn:active{transform:translateY(2px);box-shadow:none}
+.lrcard{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 0 #ffe08a;max-width:720px;margin:0 auto}
+.lrhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.lrkind{background:#fff3c4;color:#8a5a00;font-weight:900;border-radius:99px;padding:4px 12px;font-size:14px}
+.lrdots{display:flex;gap:6px}.lrdots i{width:10px;height:10px;border-radius:50%;background:#d9dee8}.lrdots i.on{background:#f5b70f;transform:scale(1.3)}.lrdots i.dn{background:#2ecc71}
+.lrbody{display:flex;flex-direction:column;gap:10px;align-items:center}.lrimg{max-height:190px;max-width:90%;border-radius:16px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.22)) saturate(1.2);animation:fadein .5s}
+.lremo{font-size:84px;line-height:1;animation:pop .5s}.lrtalk{display:flex;gap:10px;align-items:flex-end;width:100%}.lrguide{width:78px;flex:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.lrbub{flex:1;background:#fff8e1;border:3px solid #ffd447;border-radius:18px 18px 18px 4px;padding:12px 14px;font-size:18px;font-weight:800;line-height:1.8;white-space:pre-line;animation:fadein .5s}
+.lrgo{display:block;width:100%;margin-top:12px;border:0;border-radius:16px;padding:14px;font:900 19px Cairo,sans-serif;color:#fff;background:linear-gradient(#34d27a,#1fa85a);box-shadow:0 5px 0 #14783f;cursor:pointer}
+@media(max-width:640px){.lrguide{width:58px}.lrbub{font-size:16px}.lrimg{max-height:150px}}
+.lvb{display:inline-block;border-radius:99px;padding:2px 10px;margin-inline-end:6px;font-size:13px;font-weight:900;color:#fff}.lvb.lv1{background:#27ae60}.lvb.lv2{background:#f39c12}.lvb.lv3{background:#e74c3c}
+.fbov{position:fixed;inset:0;z-index:9999;background:rgba(5,15,40,.65);display:grid;place-items:center;padding:16px;animation:fadein .3s}
+.fbbox{background:#fff;border-radius:24px;padding:18px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fbbox h3{margin:6px 0;font:900 22px Cairo,sans-serif;color:#0b2a5c}.fbbox p{margin:0 0 12px;font-weight:800;color:#52607a}.fbimg{width:80px}
+.fbopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fbopts button{border:3px solid #e3e8f2;background:#f7f9fd;border-radius:16px;padding:10px 4px;font-size:34px;cursor:pointer}
+.fbopts button b{display:block;font:900 13px Cairo,sans-serif;color:#33415c;margin-top:4px}.fbopts button.on{border-color:#f5b70f;background:#fff6d8}
+.fbmore textarea{width:100%;min-height:80px;margin-top:10px;border:2px solid #d5deea;border-radius:12px;padding:8px;font:700 15px Cairo,sans-serif;box-sizing:border-box}
+.fbsend{margin-top:8px;width:100%;border:0;border-radius:14px;padding:11px;font:900 17px Cairo,sans-serif;color:#fff;background:#1fa85a;cursor:pointer}
+.fbskip{margin-top:10px;border:0;background:none;color:#7a8499;font:800 14px Cairo,sans-serif;text-decoration:underline;cursor:pointer}
+
 </style>
 </head>
 <body>
@@ -410,7 +431,7 @@ img.gi{width:40px;height:40px;object-fit:contain}
   <div><b>العالِم الصغير</b><small>رياضيات رابعة · من Future Experts20</small></div>
   <span class="sp"></span>
   <span class="chip" aria-label="النجوم"><img class="sti" id="starImg" alt=""> <span id="stars">0</span></span><span class="chip" id="medChip" aria-label="الميداليات"><img class="sti" id="medImg" alt=""> <span id="meds">0</span></span>
-  <button class="ib certTop" id="certTop" aria-label="شهادتي" title="اطلع شهادتك باللي وصلتله">📜</button><button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">🚪</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
+  <button class="ib certTop" id="certTop" aria-label="شهادتي" title="اطلع شهادتك باللي وصلتله">📜</button><button class="ib" id="exitBtn" aria-label="إنهاء الرحلة" title="إنهاء الرحلة والرجوع للبوابة">✕</button><button class="ib" id="mus" aria-label="الموسيقى">🎵</button><button class="ib" id="snd" aria-label="الصوت">🔊</button>
  </div>
 
  <!-- INTRO -->
@@ -570,9 +591,9 @@ u1:[
    {k:"mcq",v:{t:"nl",a:16000,b:17000,x:16401},q:"قرّب **16,401** لأقرب ألف",a:["16,000","17,000","16,400"],ok:0,tip:"الرقم اللي على يمين الألوف **4** ← نسيبه ← **16,000**"},
    {k:"mcq",q:"**47 + 31** = 78. أنهي تقدير أقرب للإجابة؟",a:["50 + 30 = 80 (لأقرب عشرة)","40 + 30 = 70 (أول رقم بس)"],ok:0,tip:"التقريب لأقرب عشرة أدق: **80** أقرب لـ 78"},
    {g:"round",n:4}]},
- {id:"r",t:"🔁 مراجعة: القيمة المكانية",d:"أسئلة على الوحدة كلها",img:"lm_philae",type:"math",badge:B_("بطل أسوان","خلّصت مراجعة الوحدة الأولى!","lm_philae"),
+ {id:"r",tiered:1,t:"🔁 مراجعة: القيمة المكانية",d:"أسئلة على الوحدة كلها",img:"lm_philae",type:"math",badge:B_("بطل أسوان","خلّصت مراجعة الوحدة الأولى!","lm_philae"),
   intro:"مراجعة **الوحدة الأولى**. كل مرة الأرقام بتتغير 🎲",
-  steps:[{g:"digitValue",n:1},{g:"fromWords",n:1},{g:"toExpanded",n:1},{g:"compare",n:1},{g:"order",n:1},{g:"round",n:2},{g:"times10",n:1}]}],
+  steps:[{g:"digitValue",n:2,lv:1},{g:"fromWords",n:1,lv:1},{g:"compare",n:1,lv:2},{g:"order",n:1,lv:2},{g:"round",n:1,lv:2},{g:"toExpanded",n:1,lv:2},{g:"hardRound",n:2,lv:3},{g:"fromExpanded",n:1,lv:3}]}],
 u2:[
  {id:"l1",t:"2-1 خواص عملية الجمع",d:"الإبدال والدمج والعنصر المحايد",img:"blocks",type:"math",badge:B_("حارس الخواص","عرفت خواص الجمع!","blocks"),
   intro:"الجمع ليه **3 خواص** بتسهّل الحساب: **الإبدال** و**الدمج** و**العنصر المحايد (الصفر)**.",
@@ -610,8 +631,8 @@ u2:[
   steps:[
    {k:"learn",say:"المركب فيه **350** راكب. طلع **125** ونزل **80**. فيه كام دلوقتي؟\n**1)** 350 + 125 = 475\n**2)** 475 − 80 = **395**",v:{t:"tape",parts:[["350","#7fb2ff",350],["125","#7fd3a0",125]],total:"475 − 80 = 395"}},
    {g:"word2",n:3}]},
- {id:"r",t:"🔁 مراجعة: الجمع والطرح",d:"أسئلة على الوحدة كلها",img:"lm_komombo",type:"math",badge:B_("بطل كوم أمبو","خلّصت مراجعة الوحدة التانية!","lm_komombo"),intro:"مراجعة **الوحدة التانية** 🎲",
-  steps:[{g:"addR",n:2},{g:"subR",n:2},{g:"estimate",n:1},{g:"word2",n:1}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: الجمع والطرح",d:"أسئلة على الوحدة كلها",img:"lm_komombo",type:"math",badge:B_("بطل كوم أمبو","خلّصت مراجعة الوحدة التانية!","lm_komombo"),intro:"مراجعة **الوحدة التانية** 🎲",
+  steps:[{g:"addR",n:2,lv:1},{g:"subR",n:1,lv:1},{g:"estimate",n:1,lv:2},{g:"word2",n:2,lv:2},{g:"hardAdd",n:1,lv:3},{g:"hardSub",n:1,lv:3},{g:"hardWord",n:1,lv:3}]}],
 u3:[
  {id:"l1",t:"3-1 قياس الطول",d:"كم – م – سم – مم",img:"ruler",type:"math",badge:B_("بطل المسطرة","حوّلت بين وحدات الطول!","tape"),
   intro:"وحدات الطول المترية:\n**1 كم = 1,000 م**\n**1 م = 100 سم**\n**1 سم = 10 مم**",
@@ -661,8 +682,8 @@ u3:[
    {k:"learn",say:"6 علب عصير، كل علبة **250 مل**. المجموع = 6 × 250 = **1,500 مل = 1 لتر و 500 مل**",v:{t:"img",imgs:["juice","juice","juice"],cap:"6 × 250 مل"}},
    {k:"num",q:"شريط طوله **96 سم** اتقسم **4** أجزاء متساوية. طول الجزء = كام سم؟",ans:24,tip:"96 ÷ 4 = **24 سم**"},
    {k:"num",q:"المركب بيمشي **18 كم** في الساعة. في **5** ساعات يمشي كام كم؟",ans:90,tip:"18 × 5 = **90 كم**"}]},
- {id:"r",t:"🔁 مراجعة: القياس",d:"أسئلة على الوحدة كلها",img:"lm_edfu",type:"math",badge:B_("بطل إدفو","خلّصت مراجعة الوحدة التالتة!","lm_edfu"),intro:"مراجعة **الوحدة التالتة** 🎲",
-  steps:[{g:"conv",n:3},{g:"conv2",n:2},{g:"elapsed",n:1}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: القياس",d:"أسئلة على الوحدة كلها",img:"lm_edfu",type:"math",badge:B_("بطل إدفو","خلّصت مراجعة الوحدة التالتة!","lm_edfu"),intro:"مراجعة **الوحدة التالتة** 🎲",
+  steps:[{g:"conv",n:3,lv:1},{g:"conv2",n:2,lv:2},{g:"elapsed",n:1,lv:2},{g:"hardConv",n:2,lv:3},{g:"elapsed",n:1,lv:3}]}],
 u4:[
  {id:"l1",t:"4-1 إيجاد المحيط",d:"الطول حوالين الشكل",img:"tape",type:"math",badge:B_("حارس السور","حسبت المحيط!","tape"),
   intro:"**المحيط** = طول الخط اللي حوالين الشكل (زي السور). محيط المستطيل = **(الطول + العرض) × 2**",
@@ -691,8 +712,8 @@ u4:[
    {k:"num",v:{t:"shape",d:[5,4,4,2]},q:"مساحة الشكل المركب = كام م²؟",ans:28,tip:"5 × 4 = 20 و 4 × 2 = 8 ← **28 م²**"},
    {k:"num",v:{t:"shape",d:[7,3,2,2]},q:"مساحة الشكل المركب = كام م²؟",ans:25,tip:"7 × 3 = 21 و 2 × 2 = 4 ← **25 م²**"},
    {k:"num",v:{t:"shape",d:[6,4,3,2]},q:"**محيط** الشكل ده (نلف حواليه كله) = كام م؟",ans:26,tip:"نلف حوالين الحافة: 6 + 4 + 9 + 2 + 3 + 2 = **26 م**"}]},
- {id:"r",t:"🔁 مراجعة: المساحة والمحيط",d:"أسئلة على الوحدة كلها",img:"lm_karnak",type:"math",badge:B_("بطل الأقصر","خلّصت مراجعة الوحدة الرابعة!","lm_karnak"),intro:"مراجعة **الوحدة الرابعة** 🎲",
-  steps:[{g:"perim",n:2},{g:"areaG",n:2},{g:"unknownSide",n:2}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: المساحة والمحيط",d:"أسئلة على الوحدة كلها",img:"lm_karnak",type:"math",badge:B_("بطل الأقصر","خلّصت مراجعة الوحدة الرابعة!","lm_karnak"),intro:"مراجعة **الوحدة الرابعة** 🎲",
+  steps:[{g:"perim",n:1,lv:1},{g:"areaG",n:2,lv:1},{g:"unknownSide",n:3,lv:2},{g:"compArea",n:2,lv:3},{g:"perimFromArea",n:1,lv:3}]}],
 u5:[
  {id:"l1",t:"5-1 المقارنة باستخدام الضرب",d:"أضعاف",img:"coins",type:"math",badge:B_("بطل الأضعاف","قارنت الأعداد بالضرب!","coins"),
   intro:"لما نقول «**10 = 5 أضعاف 2**» يعني 10 = 5 × 2. ده اسمه **المقارنة باستخدام الضرب**.",
@@ -739,8 +760,8 @@ u5:[
    {k:"num",q:"**6 × 700** = ؟",ans:4200,tip:"6 × 7 = 42 ← 42 × 100 = **4,200**"},
    {k:"num",q:"**9 × 5,000** = ؟",ans:45000,tip:"9 × 5 = 45 ← 45 × 1,000 = **45,000**"},
    {g:"pow10",n:1}]},
- {id:"r",t:"🔁 مراجعة: الضرب كعلاقة",d:"أسئلة على الوحدة كلها",img:"lm_dendera",type:"math",badge:B_("بطل دندرة","خلّصت مراجعة الوحدة الخامسة!","lm_dendera"),intro:"مراجعة **الوحدة الخامسة** 🎲",
-  steps:[{g:"timesAs",n:1},{g:"timesAsUnk",n:1},{g:"props",n:2},{g:"pow10",n:2}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: الضرب كعلاقة",d:"أسئلة على الوحدة كلها",img:"lm_dendera",type:"math",badge:B_("بطل دندرة","خلّصت مراجعة الوحدة الخامسة!","lm_dendera"),intro:"مراجعة **الوحدة الخامسة** 🎲",
+  steps:[{g:"timesAs",n:1,lv:1},{g:"pow10",n:2,lv:1},{g:"timesAsUnk",n:1,lv:2},{g:"props",n:2,lv:2},{g:"timesWord",n:2,lv:3},{g:"mulBig",n:1,lv:3}]}],
 u6:[
  {id:"l1",t:"6-1 تحديد عوامل الأعداد",d:"الأعداد اللي بتقسم العدد",img:"eggtray",type:"math",badge:B_("صياد العوامل","لقيت عوامل الأعداد!","eggtray"),
   intro:"**العوامل** = الأعداد اللي بنضربها في بعض عشان نجيب العدد. عوامل 12: **1، 2، 3، 4، 6، 12** لأن 1×12 و 2×6 و 3×4.",
@@ -778,8 +799,8 @@ u6:[
   steps:[
    {k:"learn",say:"العامل **صغير** وبيدخل في العدد. المضاعف **كبير** وبيتكوّن من العدد.",v:{t:"eq",t:"3 × 5 = 15"}},
    {g:"factOrMult",n:4}]},
- {id:"r",t:"🔁 مراجعة: العوامل والمضاعفات",d:"أسئلة على الوحدة كلها",img:"lm_benihasan",type:"math",badge:B_("بطل بني حسن","خلّصت مراجعة الوحدة السادسة!","lm_benihasan"),intro:"مراجعة **الوحدة السادسة** 🎲",
-  steps:[{g:"factors",n:1},{g:"prime",n:1},{g:"gcf",n:1},{g:"multiples",n:1},{g:"commonMult",n:1},{g:"factOrMult",n:1}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: العوامل والمضاعفات",d:"أسئلة على الوحدة كلها",img:"lm_benihasan",type:"math",badge:B_("بطل بني حسن","خلّصت مراجعة الوحدة السادسة!","lm_benihasan"),intro:"مراجعة **الوحدة السادسة** 🎲",
+  steps:[{g:"factors",n:1,lv:1},{g:"multiples",n:2,lv:1},{g:"prime",n:1,lv:2},{g:"factOrMult",n:1,lv:2},{g:"commonMult",n:1,lv:2},{g:"gcf",n:1,lv:3},{g:"gcfWord",n:2,lv:3}]}],
 u7:[
  {id:"l1",t:"7-1 نموذج مساحة المستطيل",d:"نقسّم العدد حسب المنازل",img:"blocks",type:"math",badge:B_("بنّاء المستطيلات","ضربت بنموذج المساحة!","blocks"),
   intro:"**نموذج مساحة المستطيل**: نقسّم العدد الكبير لعشرات وآحاد، ونضرب كل جزء، ونجمع.",
@@ -842,8 +863,8 @@ u7:[
   steps:[
    {k:"learn",say:"95 ÷ 4 = 23 والباقي 3\nنتأكد: 23 × 4 = 92، + 3 = **95** ✅",v:{t:"eq",t:"(23 × 4) + 3 = 95"}},
    {g:"checkDiv",n:3},{g:"divR",n:1}]},
- {id:"r",t:"🔁 مراجعة: الضرب والقسمة",d:"أسئلة على الوحدة كلها",img:"lm_cairo",type:"math",badge:B_("بطل القاهرة","خلّصت مراجعة الوحدة السابعة!","lm_cairo"),intro:"مراجعة **الوحدة السابعة** 🎲",
-  steps:[{g:"areaModel",n:1},{g:"mul1",n:2},{g:"mul10",n:1},{g:"divR",n:1},{g:"div1",n:1},{g:"divPat",n:1}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: الضرب والقسمة",d:"أسئلة على الوحدة كلها",img:"lm_cairo",type:"math",badge:B_("بطل القاهرة","خلّصت مراجعة الوحدة السابعة!","lm_cairo"),intro:"مراجعة **الوحدة السابعة** 🎲",
+  steps:[{g:"mul10",n:1,lv:1},{g:"divPat",n:2,lv:1},{g:"areaModel",n:1,lv:2},{g:"mul1",n:1,lv:2},{g:"divR",n:1,lv:2},{g:"mulBig",n:1,lv:3},{g:"divWord",n:2,lv:3}]}],
 u8:[
  {id:"l1",t:"8-1 ترتيب إجراء العمليات",d:"الأقواس ← × ÷ ← + −",img:"lm_rashid",type:"math",badge:B_("حارس الترتيب","رتبت العمليات صح!","lm_rashid"),
   intro:"لما يبقى فيه أكتر من عملية:\n**1)** الأقواس ( )\n**2)** الضرب والقسمة (من الشمال لليمين)\n**3)** الجمع والطرح (من الشمال لليمين)",
@@ -861,15 +882,15 @@ u8:[
    {k:"num",q:"نشوى اشترت **83** توتة وأكلت **17**، وكل فطيرة محتاجة **6**. تعمل كام فطيرة؟ (83 − 17) ÷ 6",ans:11,tip:"66 ÷ 6 = **11 فطيرة**"},
    {k:"num",q:"أشرف بياخد **25 دقيقة** بالمترو و **12 دقيقة** مشي. في **5** أيام؟ (25 + 12) × 5",ans:185,tip:"37 × 5 = **185 دقيقة**"},
    {g:"ooo",n:2}]},
- {id:"r",t:"🔁 مراجعة: ترتيب العمليات",d:"أسئلة على الوحدة كلها",img:"lm_rashid",type:"math",badge:B_("بطل الترتيب","خلّصت مراجعة الوحدة التامنة!","felucca"),intro:"مراجعة **الوحدة التامنة** 🎲",
-  steps:[{g:"ooo",n:4}]}],
+ {id:"r",tiered:1,t:"🔁 مراجعة: ترتيب العمليات",d:"أسئلة على الوحدة كلها",img:"lm_rashid",type:"math",badge:B_("بطل الترتيب","خلّصت مراجعة الوحدة التامنة!","felucca"),intro:"مراجعة **الوحدة التامنة** 🎲",
+  steps:[{g:"ooo",n:3,lv:1},{g:"ooo",n:2,lv:2},{g:"oooHard",n:3,lv:3}]}],
 u9:[
- {id:"l1",t:"🏆 المراجعة الكبرى 1",d:"الأعداد والجمع والطرح والقياس والمساحة",img:"lm_qaitbay",type:"math",badge:B_("نجم المراجعة","خلّصت الجزء الأول من المراجعة الكبرى!","lm_qaitbay"),
+ {id:"l1",tiered:1,t:"🏆 المراجعة الكبرى 1",d:"الأعداد والجمع والطرح والقياس والمساحة",img:"lm_qaitbay",type:"math",badge:B_("نجم المراجعة","خلّصت الجزء الأول من المراجعة الكبرى!","lm_qaitbay"),
   intro:"🏆 **المراجعة الكبرى**: أسئلة من الوحدات **1 لـ 4**. ركّز وخد نجومك!",
-  steps:[{g:"digitValue",n:1},{g:"fromWords",n:1},{g:"compare",n:1},{g:"round",n:1},{g:"addR",n:1},{g:"subR",n:1},{g:"word2",n:1},{g:"conv",n:1},{g:"elapsed",n:1},{g:"perim",n:1},{g:"areaG",n:1},{g:"unknownSide",n:1}]},
- {id:"l2",t:"🏆 المراجعة الكبرى 2",d:"الضرب والعوامل والقسمة وترتيب العمليات",img:"lm_qaitbay",type:"math",badge:B_("بطل الرحلة","خلّصت المراجعة الكبرى!","girl_cheer"),
+  steps:[{g:"digitValue",n:1,lv:1},{g:"compare",n:1,lv:1},{g:"addR",n:1,lv:1},{g:"conv",n:1,lv:1},{g:"round",n:1,lv:2},{g:"subR",n:1,lv:2},{g:"elapsed",n:1,lv:2},{g:"areaG",n:1,lv:2},{g:"hardRound",n:1,lv:3},{g:"hardWord",n:1,lv:3},{g:"hardConv",n:1,lv:3},{g:"compArea",n:1,lv:3}]},
+ {id:"l2",tiered:1,t:"🏆 المراجعة الكبرى 2",d:"الضرب والعوامل والقسمة وترتيب العمليات",img:"lm_qaitbay",type:"math",badge:B_("بطل الرحلة","خلّصت المراجعة الكبرى!","girl_cheer"),
   intro:"🏆 **المراجعة الكبرى**: أسئلة من الوحدات **5 لـ 8**. قرّبت توصل للشهادة!",
-  steps:[{g:"timesAs",n:1},{g:"props",n:1},{g:"pow10",n:1},{g:"factors",n:1},{g:"prime",n:1},{g:"gcf",n:1},{g:"commonMult",n:1},{g:"areaModel",n:1},{g:"mul1",n:1},{g:"divR",n:1},{g:"div1",n:1},{g:"ooo",n:1}]}]
+  steps:[{g:"timesAs",n:1,lv:1},{g:"pow10",n:1,lv:1},{g:"factors",n:1,lv:1},{g:"ooo",n:1,lv:1},{g:"props",n:1,lv:2},{g:"prime",n:1,lv:2},{g:"areaModel",n:1,lv:2},{g:"divR",n:1,lv:2},{g:"timesWord",n:1,lv:3},{g:"gcfWord",n:1,lv:3},{g:"divWord",n:1,lv:3},{g:"oooHard",n:1,lv:3}]}]
 };
 const MORALS=[
  {cat:"حسن الخلق والصدق",img:"tip_akhlaq",c:"#1e6fd9",t:"خلي كلامك طيب وابتسامتك حلوة"},
@@ -1010,7 +1031,7 @@ function openUnit(id){const u=UNITS.find(x=>x.id===id);hoverUnit(null);
 let mist=0,prog=[0,1];
 function setProg(d,t){prog=[d,t];$("#prog").style.width=(t?d/t*100:0)+"%";$("#progT").textContent=d+" / "+t}
 function startLesson(l){curLesson=l;mist=0;$("#lT").textContent=l.t.replace(/^\S+\s/,"");$("#lI").innerHTML=pic(l);const B=$("#pbody");B.className="pbody t-"+l.type;
- ({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab,math:runMath})[l.type](l,B);show("s-play");setTimeout(()=>tip(l.intro,"يلا بينا! 🚢"),350)}
+ {const RUN=()=>({sort:runSort,quiz:runQuiz,order:runOrder,find:runFind,hotspot:runHot,lab:runLab,math:runMath})[l.type](l,B);(l.learn&&l.learn.length)?runLearn(l,B,RUN):RUN()}show("s-play");setTimeout(()=>tip(l.intro+(l.tiered?TIERINTRO:""),"يلا بينا! 🚢"),350)}
 function lessonDone(){const l=curLesson;S.done[key(curUnit,l.id)]=1;save();try{ga_ev("lesson_complete",{unit:curUnit,lesson:curUnit+"-"+l.id,lesson_title:l.t});const uu=UNITS.find(x=>x.id===curUnit);if(uu&&unitDone(uu))ga_ev("station_complete",{unit:curUnit,station:uu.name});if(UNITS.every(unitDone))ga_ev("journey_complete")}catch(e){}setTimeout(()=>finish(l),650)}
 
 /* --- sort --- */
@@ -1033,11 +1054,11 @@ function dragify(b,B,place){let sx=null,sy,gh=null,moved=false;
  b.addEventListener("pointercancel",()=>{sx=null;gh&&gh.remove();gh=null})}
 
 /* --- quiz --- */
-function runQuiz(l,B){let i=0;setProg(0,l.qs.length);
+function runQuiz(l,B){let i=0;const rec=[];if(l.tiered)l.qs=l.qs.slice().sort((a,b)=>(a.lv||1)-(b.lv||1));setProg(0,l.qs.length);
  const q=()=>{const Q=l.qs[i];const order=shuffle(Q.a.map((a,k)=>k));
-  B.innerHTML=`<div class="qcard"><div class="qpic">${pic(Q,"qimg")}</div><div class="qbox"><div class="qn">سؤال ${i+1} من ${l.qs.length}</div><p class="qq">${bold(Q.q)}</p><div class="qa">${order.map(k=>`<button class="opt" data-k="${k}">${Q.a[k]}</button>`).join("")}</div></div></div>`;
+  B.innerHTML=`<div class="qcard"><div class="qpic">${pic(Q,"qimg")}</div><div class="qbox"><div class="qn">${l.tiered?`<span class="lvb lv${Q.lv||1}">${LVN[Q.lv||1]}</span>`:""}سؤال ${i+1} من ${l.qs.length}</div><p class="qq">${bold(Q.q)}</p><div class="qa">${order.map(k=>`<button class="opt" data-k="${k}">${Q.a[k]}</button>`).join("")}</div></div></div>`;
   let first=true;
-  B.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===Q.ok){o.classList.add("good");good();cheer(o);S.stars+=first?2:1;setStars();save();B.querySelectorAll(".opt").forEach(x=>x.disabled=true);setProg(i+1,l.qs.length);setTimeout(()=>tip(Q.tip,"معلومة مضيئة ✨",()=>{i++;i<l.qs.length?q():lessonDone()}),600)}else{first=false;mist++;o.classList.add("bad");o.disabled=true;bad()}}))};
+  B.querySelectorAll(".opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===Q.ok){o.classList.add("good");good();cheer(o);if(l.tiered)rec.push({lv:Q.lv||1,first});S.stars+=first?2:1;setStars();save();B.querySelectorAll(".opt").forEach(x=>x.disabled=true);setProg(i+1,l.qs.length);setTimeout(()=>tip(Q.tip,"معلومة مضيئة ✨",()=>{i++;if(i<l.qs.length)q();else{if(l.tiered)saveTier(calcTier(rec));lessonDone()}}),600)}else{first=false;mist++;o.classList.add("bad");o.disabled=true;bad()}}))};
  q()}
 
 /* --- order --- */
@@ -1066,6 +1087,41 @@ function runHot(l,B){let solved=0;setProg(0,l.spots.length);
  B.querySelectorAll(".spot").forEach(btn=>btn.addEventListener("click",()=>{const s=l.spots[+btn.dataset.i];if(btn.classList.contains("ok"))return;tap();
   $("#fqQ").textContent=s.q;$("#fqA").innerHTML=s.a.map((t,k)=>`<button class="opt" data-k="${k}">${t}</button>`).join("");$("#fq").classList.add("on");$("#fq").scrollIntoView({behavior:"smooth",block:"nearest"});
   document.querySelectorAll("#fqA .opt").forEach(o=>o.addEventListener("click",()=>{if(+o.dataset.k===s.ok){o.classList.add("good");good();cheer(o);btn.classList.add("ok");S.stars+=2;setStars();save();solved++;setProg(solved,l.spots.length);setTimeout(()=>{$("#fq").classList.remove("on");tip(s.tip,"معلومة مضيئة ✨",()=>{if(solved===l.spots.length)lessonDone()})},650)}else{mist++;o.classList.add("bad");o.disabled=true;bad()}}))}))}
+
+/* ===== مشترك: كروت الشرح قبل الدرس + مستويات المراجعة والميداليات + استطلاع الرأي ===== */
+/* --- كروت الشرح --- */
+function runLearn(l,B,cb){let i=0;const C=l.learn,n=C.length;
+ const show=()=>{const c=C[i];const im=c.img&&IMG[c.img]?`<img class="lrimg" src="${IMG[c.img]}" alt="">`:c.e?`<div class="lremo">${c.e}</div>`:"";
+  B.innerHTML=`<div class="lrcard"><div class="lrhead"><span class="lrkind">💡 فكرة الدرس</span><span class="lrdots">${C.map((x,k)=>`<i class="${k===i?"on":k<i?"dn":""}"></i>`).join("")}</span></div>
+   <div class="lrbody">${im}<div class="lrtalk"><img class="lrguide" src="${IMG.fennec}" alt=""><div class="lrbub">${bold(c.say)}</div></div></div>
+   <button class="lrgo">${i<n-1?"التالي ⬅":"فهمت ✓ يلا للأسئلة 🚀"}</button></div>`;
+  B.querySelector(".lrgo").addEventListener("click",()=>{tap();i++;i<n?show():cb()})};
+ setProg(0,1);show()}
+/* --- مستويات المراجعة --- */
+const LVN={1:"⭐ مستوى سهل",2:"⭐⭐ مستوى متوسط",3:"⭐⭐⭐ مستوى صعب"};
+let TIER=null;
+const TIERINTRO="\n\n🎯 المراجعة فيها **3 مستويات**: ⭐ سهل ← ⭐⭐ متوسط ← ⭐⭐⭐ صعب\n🥇 **الدهب** للي يجاوب صح **من أول مرة** حتى في الصعب!";
+function calcTier(rec){/* rec: [{lv,first}] */const n=rec.length,ok=rec.filter(r=>r.first).length;const h=rec.filter(r=>r.lv===3),hok=h.filter(r=>r.first).length;
+ const em=rec.filter(r=>r.lv<3),emok=em.filter(r=>r.first).length;
+ if(ok/n>=.8&&(!h.length||hok/h.length>=.66))return "g";if(!em.length||emok/em.length>=.7)return "s";return "b"}
+function saveTier(t){const k=key(curUnit,curLesson.id);S.tier=S.tier||{};const rank={b:1,s:2,g:3};if(!S.tier[k]||rank[t]>rank[S.tier[k]])S.tier[k]=t;save();TIER=t;try{window.ga_ev&&ga_ev("review_medal",{unit:curUnit,tier:t})}catch(e){}}
+const TIERTXT={g:["🥇 ميدالية ذهبية!","جاوبت صح من أول مرة حتى في المستوى الصعب.. انت بطل حقيقي 🏆"],s:["🥈 ميدالية فضية!","شغل ممتاز! عايز الدهب؟ عيد المراجعة وجاوب صح من أول مرة في المستوى الصعب 💪"],b:["🥉 ميدالية برونزية!","برافو إنك خلّصت المراجعة! عيدها تاني وركّز عشان تاخد الفضة والدهب ✨"]};
+/* --- استطلاع الرأي --- */
+const FB_FORM=window.FB_FORM||{url:"https://docs.google.com/forms/d/e/1FAIpQLSezwqcspKr5iljzm-Tkn9iAM0NkLxm0ZNzLeAIgmFksR_pyaQ/formResponse",e1:"entry.1338566914",e2:"entry.5978107",e3:"entry.1248824725"};
+const FB_LAB={love:"😍 حلوة جدًا",ok:"🙂 كويسة",improve:"🤔 محتاجة تتحسن"};
+function sendFb(choice,comment,page){try{window.ga_ev&&ga_ev("feedback",{choice,page})}catch(e){}
+ if(FB_FORM.url){try{const f=new URLSearchParams();f.append(FB_FORM.e1,FB_LAB[choice]||choice);if(comment)f.append(FB_FORM.e2,comment);f.append(FB_FORM.e3,page);fetch(FB_FORM.url,{method:"POST",mode:"no-cors",body:f}).catch(()=>{})}catch(e){}}}
+function askFeedback(page,then){let seen=false;try{seen=localStorage.getItem("fe_fb_"+page)||sessionStorage.getItem("fe_fb_skip")}catch(e){}
+ if(seen){then&&then();return}
+ const ov=document.createElement("div");ov.className="fbov";ov.innerHTML=`<div class="fbbox"><img src="${IMG.fennec}" alt="" class="fbimg"><h3>قبل ما تمشي.. قولنا رأيك 💬</h3><p>اللعبة عجبتك؟</p>
+  <div class="fbopts"><button data-c="love">😍<b>حلوة جدًا</b></button><button data-c="ok">🙂<b>كويسة</b></button><button data-c="improve">🤔<b>محتاجة تتحسن</b></button></div>
+  <div class="fbmore" hidden><textarea maxlength="500" placeholder="اكتب رأيك أو اقتراحك هنا (اختياري)"></textarea><button class="fbsend">ابعت ✓</button></div>
+  <button class="fbskip">مش دلوقتي</button></div>`;
+ document.body.appendChild(ov);const close=()=>{ov.remove();then&&then()};const mark=()=>{try{localStorage.setItem("fe_fb_"+page,"1")}catch(e){}};
+ let ch=null;ov.querySelectorAll(".fbopts button").forEach(b=>b.addEventListener("click",()=>{ch=b.dataset.c;ov.querySelectorAll(".fbopts button").forEach(x=>x.classList.toggle("on",x===b));
+  if(ch==="improve"){ov.querySelector(".fbmore").hidden=false;ov.querySelector("textarea").focus()}else{mark();sendFb(ch,"",page);ov.querySelector(".fbbox").innerHTML=`<h3>شكرًا يا بطل 💛</h3><p>رأيك وصل!</p>`;setTimeout(close,1100)}}));
+ ov.querySelector(".fbsend").addEventListener("click",()=>{mark();sendFb(ch||"improve",ov.querySelector("textarea").value.trim().slice(0,500),page);ov.querySelector(".fbbox").innerHTML=`<h3>شكرًا يا بطل 💛</h3><p>هنشتغل على اقتراحك!</p>`;setTimeout(close,1300)});
+ ov.querySelector(".fbskip").addEventListener("click",()=>{try{sessionStorage.setItem("fe_fb_skip","1")}catch(e){}close()})}
 
 /* ===== معامل التجارب (lab) – الوحدات 4 إلى 8 ===== */
 const im=(k,x,y,w,h,ex="")=>`<image href="${IMG[k]}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" ${ex}/>`;
@@ -1410,16 +1466,29 @@ const GEN={
  checkDiv(){const d=R(3,9),q=R(12,99),r=R(0,d-1);const n=d*q+r;return {k:"num",q:`${n} ÷ ${d} = ${q} والباقي ${r}. اتأكد بالضرب: (${d} × ${q}) + ${r} = ؟`,ans:n,tip:`${d} × ${q} = ${d*q}، + ${r} = **${n}** ✅ يعني القسمة صح`}},
  ooo(){const T=pick([()=>{const a=R(2,9),b=R(2,9),c=R(10,40);return [`${c} + ${a} × ${b}`,c+a*b]},()=>{const a=R(2,9),b=R(2,9),c=R(82,99);return [`${c} − ${a} × ${b}`,c-a*b]},()=>{const b=R(2,9),q=R(2,9),c=R(5,30);return [`${c} + ${b*q} ÷ ${b}`,c+q]},()=>{const a=R(5,20),b=R(2,9),c=R(2,6);return [`(${a} + ${b}) × ${c}`,(a+b)*c]}])();
   return {k:"num",v:{t:"eq",t:T[0]},q:"احسب بترتيب العمليات",ans:T[1],tip:`**الأقواس** الأول، بعدين **الضرب والقسمة**، وبعدين **الجمع والطرح** ← **${fmt(T[1])}**`}},
+ hardRound(){const P=pick([10000,100000,1000000]);const n=R(P*2,P*95)+R(1,P-1);const r=roundTo(n,P);const NM={10000:"عشرة آلاف",100000:"مائة ألف",1000000:"مليون"};
+  return {k:"num",q:`قرّب **${fmt(n)}** لأقرب **${NM[P]}** واكتب الناتج`,ans:r,tip:`نبص على الرقم اللي على يمين منزلة ${NM[P]} ← **${fmt(r)}**`}},
+ hardAdd(){const a=R(120000,899999),b=R(100000,899999);return {k:"num",v:{t:"col",a,b,op:"+",hide:1},q:"احسب (أعداد كبيرة.. ركّز في إعادة التسمية)",ans:a+b,tip:`= **${fmt(a+b)}**`}},
+ hardSub(){const a=pick([100000,300000,500000,700000])+R(0,9)*100,b=R(12345,a-10000);return {k:"num",v:{t:"col",a,b,op:"-",hide:1},q:"احسب (فيه أصفار كتير.. الاستلاف هيعدّي عليها)",ans:a-b,tip:`= **${fmt(a-b)}**. ونتأكد بالجمع: ${fmt(a-b)} + ${fmt(b)} = ${fmt(a)} ✅`}},
+ hardWord(){const p=R(20,45)*10,a=R(3,6),q=R(50,150);return {k:"num",q:`المركب فيه **${a}** طوابق، في كل طابق **${p}** راكب. نزل في الأقصر **${q}** راكب. فضل كام؟`,ans:a*p-q,tip:`(${a} × ${p}) − ${q} = ${a*p} − ${q} = **${a*p-q}**`}},
+ hardConv(){const h=R(2,5),m=R(5,55);const s=R(1,59);return {k:"num",q:`**${h} ساعة و ${m} دقيقة** = كام **دقيقة**؟`,ans:h*60+m,tip:`${h} × 60 + ${m} = **${h*60+m} دقيقة**`}},
+ compArea(){const a=R(4,8),b=R(3,6),c=R(2,4),d=R(1,b-1);return {k:"num",v:{t:"shape",d:[a,b,c,d]},q:"مساحة الشكل المركب = كام م²؟",ans:a*b+c*d,tip:`${a} × ${b} = ${a*b} و ${c} × ${d} = ${c*d} ← **${a*b+c*d} م²**`}},
+ perimFromArea(){const s=R(3,12);return {k:"num",q:`مربع مساحته **${s*s} سم²**. محيطه = كام سم؟`,ans:4*s,tip:`طول الضلع = ${s} (لأن ${s} × ${s} = ${s*s}) ← المحيط = ${s} × 4 = **${4*s} سم**`}},
+ timesWord(){const a=R(3,9),n=R(3,8),b=R(2,9);return {k:"num",q:`مع سلمى **${a}** جنيه، ومع عمر **${n} أضعاف** سلمى، ومع ليلى **${b}** جنيه زيادة عن عمر. مع ليلى كام؟`,ans:a*n+b,tip:`عمر = ${n} × ${a} = ${a*n}، وليلى = ${a*n} + ${b} = **${a*n+b}**`}},
+ gcfWord(){const g=pick([4,6,8,9,12]),a=g*R(2,5),b=g*R(3,7);const G=(x,y)=>y?G(y,x%y):x;const r=G(a,b);return {k:"num",q:`عندنا **${a}** قلم و **${b}** كراسة. عايزين نعمل أكبر عدد هدايا متساوية من غير ما يفضل حاجة. كام هدية؟`,ans:r,tip:`ع.م.أ (${a}، ${b}) = **${r}** هدية`}},
+ divWord(){const g=R(6,9),q=R(15,40),r=R(1,g-1);const n=g*q+r;return {k:"num",q:`**${n}** طالب هيركبوا عربيات، كل عربية **${g}** طلاب. محتاجين كام عربية عشان كلهم يركبوا؟`,ans:q+1,tip:`${n} ÷ ${g} = ${q} والباقي ${r} ← الباقي محتاج عربية زيادة ← **${q+1}**`}},
+ mulBig(){const a=R(1200,9800),b=R(6,9);return {k:"num",q:`**${fmt(a)} × ${b}** = ؟`,ans:a*b,tip:`نضرب من الآحاد ونشيل ← **${fmt(a*b)}**`}},
+ oooHard(){const a=R(2,9),b=R(2,9),c=R(2,5),d=R(10,30);return {k:"num",v:{t:"eq",t:`(${d} − ${a}) × ${c} + ${a} × ${b}`},q:"احسب بترتيب العمليات",ans:(d-a)*c+a*b,tip:`الأقواس: ${d-a}، بعدين الضرب: ${(d-a)*c} و ${a*b}، بعدين الجمع ← **${(d-a)*c+a*b}**`}},
  word2(){const a=R(150,900),b=R(100,600),c=R(50,a+b-60);return {k:"num",v:{t:"tape",parts:[[fmt(a),"#7fb2ff",a],[fmt(b),"#7fd3a0",b]],total:"المجموع"},q:`على المركب **${a}** راكب، وطلع في الأقصر **${b}** راكب، ونزل في قنا **${c}**. فضل كام راكب؟`,ans:a+b-c,tip:`${a} + ${b} = ${a+b}، وبعدين − ${c} = **${a+b-c}**`}}
 };
 
 /* ---------- تشغيل الدرس ---------- */
 function runMath(l,B){
- const steps=[];(l.steps||[]).forEach(s=>{if(s.g){for(let i=0;i<(s.n||1);i++){const x=GEN[s.g](s);x.gen=1;steps.push(x)}}else steps.push(s)});
+ const steps=[],rec=[];(l.steps||[]).forEach(s=>{if(s.g){for(let i=0;i<(s.n||1);i++){const x=GEN[s.g](s);x.gen=1;if(s.lv)x.lv=s.lv;steps.push(x)}}else steps.push(s)});
  let i=0;const T=steps.length;setProg(0,T);
- const done=(first,tipTxt,stay)=>{S.stars+=first?2:1;setStars();save();i++;setProg(i,T);setTimeout(()=>{const go=()=>{i<T?show():lessonDone()};tipTxt?tip(tipTxt,"معلومة مضيئة ✨",go):go()},650)};
+ const done=(first,tipTxt,stay)=>{if(l.tiered)rec.push({lv:steps[i].lv||1,first});S.stars+=first?2:1;setStars();save();i++;setProg(i,T);setTimeout(()=>{const go=()=>{if(i<T)show();else{if(l.tiered&&rec.length)saveTier(calcTier(rec));lessonDone()}};tipTxt?tip(tipTxt,"معلومة مضيئة ✨",go):go()},650)};
  const wrong=(t,txt)=>{mist++;bad();if(t){t.classList.add("shake");setTimeout(()=>t.classList.remove("shake"),500)}if(txt)tip(txt+"\n\nجرّب تاني.. انتي/انت قدها 💪","فكّر معايا 💡")};
- const head=(st,lab)=>`<div class="mhead"><span class="mkind">${lab}</span><span class="mnum">${i+1} / ${T}</span></div>`;
+ const head=(st,lab)=>`<div class="mhead"><span class="mkind">${l.tiered&&st.lv?`<span class="lvb lv${st.lv}">${LVN[st.lv]}</span>`:""}${lab}</span><span class="mnum">${i+1} / ${T}</span></div>`;
  const show=()=>{const st=steps[i];
   if(st.k==="learn"){B.innerHTML=`<div class="mcard learn">${head(st,"💡 فكرة الدرس")}<div class="mlearn"><img class="mguide" src="${IMG[st.guide||"girl_point"]}" alt=""><div class="mbub"><p>${bold(st.say)}</p></div></div><div class="mvizw">${viz(st.v)}</div><button class="mgo">${st.btn||"فهمت ✓ يلا نتأكد"}</button></div>`;
    B.querySelector(".mgo").addEventListener("click",()=>{tap();i++;setProg(i,T);i<T?show():lessonDone()});return}
@@ -1454,6 +1523,7 @@ function finish(l){
  const u=UNITS.find(x=>x.id===curUnit);const uDone=unitDone(u);
  $("#bdgE").innerHTML='<img class="mdl" src="'+IMG.medal+'" alt=""><span class="mdi">'+pic({img:l.badge[2]})+'</span>';
  $("#bdgK").textContent=uDone?"🏆 خلّصت الوحدة كلها 🏆":"🎉 إنجاز جديد 🎉";$("#bdgT").textContent=l.badge[0];$("#bdgS").textContent=uDone?"خلّصت كل دروس «"+u.name+"»! انت فعلًا من خبراء المستقبل":l.badge[1];
+ if(TIER){$("#bdgK").textContent=TIERTXT[TIER][0];$("#bdgS").textContent=TIERTXT[TIER][1];TIER=null}
  const st=mist===0?3:mist<3?2:1;$("#bdgStars").innerHTML="⭐".repeat(st)+'<span class="dim">'+"⭐".repeat(3-st)+"</span>";
  $("#party").classList.add("on");setStars();const mc=$("#medChip");mc.classList.remove("pop");void mc.offsetWidth;mc.classList.add("pop");play("sfx_fanfare",sFanfare);setTimeout(()=>play("sfx_applause",()=>sApplause(uDone?4.5:3.2)),500);if(AUDIO.sfx_fireworks)setTimeout(()=>play("sfx_fireworks"),300);{const ends=["v_badge","v_lesson_done"].filter(k=>AUDIO[k]);const vv=uDone?"v_unit_done":ends[(S.ec=(S.ec||0)+1)%ends.length];setTimeout(()=>{vStop();voice(vv,uDone?"خلصت الوحدة كلها، انت فعلا من خبراء المستقبل":"مبروك، خدت ميدالية جديدة")},700)}fireworks(uDone?8000:5200);
 }
@@ -1536,8 +1606,9 @@ async function drawCert(){
  const box=async(cx,img,num,lbl,col)=>{x.fillStyle="#fff";x.beginPath();x.roundRect(cx-210,600,420,170,85);x.fill();x.lineWidth=6;x.strokeStyle=col;x.stroke();
   if(img)x.drawImage(img,cx+78,625,120,120);x.fillStyle=col;x.font=F(900,84);x.fillText(String(num),cx-50,715);x.fillStyle="#33415c";x.font=F(800,30);x.fillText(lbl,cx-50,755)};
  await box(W/2+260,md,meds,meds===1?"ميدالية":"ميدالية",'#d4a017');await box(W/2-260,st,S.stars,"نجمة","#f39c12");
+ {const T=Object.values(S.tier||{});if(T.length){const c=t=>T.filter(x=>x===t).length;x.font=F(800,24);x.fillStyle="#7a5a00";x.fillText("ميداليات المراجعة:  🥇 "+c("g")+"   🥈 "+c("s")+"   🥉 "+c("b"),W/2,798)}}
  // stations
- x.font=F(800,24);x.fillStyle="#0b2a5c";x.fillText("محطات الرحلة",W/2,822);
+ x.font=F(800,24);x.fillStyle="#0b2a5c";x.fillText("محطات الرحلة",W/2,830);
  for(let i=0;i<UNITS.length;i++){const u=UNITS[i],cx=W/2+((UNITS.length-1)/2-i)*110,dn=unitDone(u);const im=await loadImg(IMG[u.img]);
   x.save();x.beginPath();x.arc(cx,880,44,0,7);x.fillStyle=dn?"#fff7d6":"#e9edf4";x.fill();x.lineWidth=5;x.strokeStyle=dn?"#d4a017":"#b8c0cc";x.stroke();x.clip();x.globalAlpha=dn?1:.28;if(im)x.drawImage(im,cx-40,840,80,80);x.restore();
   if(dn){x.font=F(900,26);x.fillText("⭐",cx+34,850)}}
@@ -1557,7 +1628,7 @@ $("#cDl").addEventListener("click",async()=>{ga_ev("certificate_download");tap()
  if(dlNS){try{const b=await (await fetch(u)).blob();await dlNS.save({filename:fn,data:b});$("#cDl").textContent="✅ اتحفظت!"}catch(err){if(err&&err.code==="declined")return;$("#cDl").textContent="دوس مطوّل على الشهادة واحفظها"}return}
  const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove()});
 $("#cClose").addEventListener("click",()=>{tap();$("#cert").classList.remove("on")});
-$("#exitBtn").addEventListener("click",()=>{tap();save();vStop();setTimeout(()=>{location.href=window.EXIT_URL||"../../"},150)});
+$("#exitBtn").addEventListener("click",()=>{tap();save();vStop();askFeedback("math-g4-t1",()=>setTimeout(()=>{location.href=window.EXIT_URL||"../../"},150))});
 drawMap();
 }
 </script>
