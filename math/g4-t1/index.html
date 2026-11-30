@@ -398,11 +398,11 @@ img.gi{width:40px;height:40px;object-fit:contain}
 .nst.lock .ngirl{opacity:.45;filter:grayscale(.8)}.nst .ntag rect{opacity:.92;stroke:#fff;stroke-width:2}.nst .ntx{font:900 12.5px Cairo,sans-serif;fill:#fff;text-anchor:middle}
 .nst.lock .ntag{opacity:.55}.nst:hover .npin,.nst:focus .npin{stroke:#ff7a00}.nst.cur .npin{animation:npul 1.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes npul{to{transform:scale(1.18)}}.nst .halo{fill:#ffd447;opacity:.5}
-.certTop{background:linear-gradient(#ffe27a,#f5b70f)!important;box-shadow:0 3px 0 #c48a05}
+.certTop{background:#fff!important;border:3px solid #f5b70f!important;box-shadow:0 3px 0 #c48a05;display:grid;place-items:center;padding:0!important;line-height:1!important}
 
 
 
-#exitBtn{background:#e53935!important;border-color:#fff!important;color:#fff!important;font-weight:900;font-size:22px!important;box-shadow:0 3px 0 #9e1b19}
+#exitBtn{background:#e53935!important;border-color:#fff!important;color:#fff!important;font-weight:900;font-size:20px!important;box-shadow:0 3px 0 #9e1b19;display:grid;place-items:center;padding:0!important;line-height:1!important;font-family:Arial,sans-serif!important}
 #exitBtn:active{transform:translateY(2px);box-shadow:none}
 .lrcard{background:#fff;border-radius:22px;padding:14px;box-shadow:0 6px 0 #ffe08a;max-width:720px;margin:0 auto}
 .lrhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.lrkind{background:#fff3c4;color:#8a5a00;font-weight:900;border-radius:99px;padding:4px 12px;font-size:14px}
@@ -1542,7 +1542,9 @@ function runMath(l,B){
  const show=()=>{const st=steps[i];
   if(st.k==="anim"){B.innerHTML=`<div class="mcard learn">${head(st,"🎬 شوف الفكرة")}<div class="mlearn"><img class="mguide" src="${IMG[st.guide||"girl_point"]}" alt=""><div class="mbub"><p class="acap"></p></div></div><div class="astage"></div><div class="actl"><button class="arp" data-c="prev">⏮ رجوع</button><button class="arp pp" data-c="pp">⏸ وقّف</button><button class="arp" data-c="next">قدّام ⏭</button><button class="arp" data-c="rp">🔁</button></div><button class="mgo">⏭ تخطي</button></div>`;
    const go=B.querySelector(".mgo"),ppb=B.querySelector('[data-c="pp"]');
-   const P=animPlayer(B.querySelector(".astage"),B.querySelector(".acap"),st.a,()=>{go.textContent="فهمت ✓ يلا نكمّل";go.classList.add("ready")},s=>{ppb.textContent=s.paused?"▶ كمّل":"⏸ وقّف"});
+   const NOP={toggle(){},prev(){},next(){},replay(){},stop(){}};let P=NOP;const stg=B.querySelector(".astage");
+   const startA=()=>{if(!stg.isConnected)return;const tp=document.getElementById("tip");if(tp&&tp.classList.contains("on")){setTimeout(startA,250);return}P=animPlayer(stg,B.querySelector(".acap"),st.a,()=>{go.textContent="فهمت ✓ يلا نكمّل";go.classList.add("ready")},s=>{ppb.textContent=s.paused?"▶ كمّل":"⏸ وقّف"})};
+   setTimeout(startA,700);
    B.querySelectorAll(".actl .arp").forEach(b=>b.addEventListener("click",()=>{tap();const c=b.dataset.c;if(c==="pp")P.toggle();else if(c==="prev")P.prev();else if(c==="next")P.next();else{go.textContent="⏭ تخطي";go.classList.remove("ready");P.replay()}}));
    go.addEventListener("click",()=>{tap();P.stop();i++;setProg(i,T);i<T?show():lessonDone()});return}
   if(st.k==="learn"){B.innerHTML=`<div class="mcard learn">${head(st,"💡 فكرة الدرس")}<div class="mlearn"><img class="mguide" src="${IMG[st.guide||"girl_point"]}" alt=""><div class="mbub"><p>${bold(st.say)}</p></div></div><div class="mvizw">${viz(st.v)}</div><button class="mgo">${st.btn||"فهمت ✓ يلا نتأكد"}</button></div>`;
