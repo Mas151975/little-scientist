@@ -52,6 +52,19 @@ canvas{display:block;width:100%;max-width:calc(68vh * .75);margin:8px auto;backg
 @keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 #spdone{font-size:1.25rem;font-weight:900;color:#22a84a;min-height:1.6rem}
 #lspell{background:#22a84a;color:#fff}
+#who{position:fixed;inset:0;background:linear-gradient(160deg,#6a3fd1,#ff6fb0);z-index:60;display:flex;align-items:center;justify-content:center;padding:14px}
+#who[hidden]{display:none}
+#who .card{background:#fff;border-radius:24px;max-width:400px;width:100%;padding:20px 16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#who h2{margin:4px 0 6px;color:#3b2a6b;font-size:1.5rem}#who p{margin:0 0 10px;color:#6b5a99;font-weight:700}
+#wname_in{width:100%;font:inherit;font-size:1.3rem;font-weight:800;text-align:center;border:3px solid #d9cff5;border-radius:14px;padding:10px;outline:none}
+#wname_in:focus{border-color:#8b5cf6}
+#wgo{margin-top:10px;width:100%;font-size:1.2rem;padding:12px}
+#wlist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 12px}
+#wlist button{border:3px solid #ffd54f;background:#fff8e1;border-radius:999px;padding:8px 16px;font:inherit;font-weight:900;font-size:1.05rem;color:#5a4300}
+#wlist button.on{background:#ffd54f}
+#wcancel{margin-top:8px;background:none;border:0;color:#8a7bb5;font:inherit;font-weight:800}
+#pchip{border:0;background:#fff;border-radius:999px;padding:3px 10px;font:inherit;font-weight:900;color:#3b2a6b;max-width:9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 </style></head><body><div id="coinbar"><a href="../../#skills" aria-label="البوابة" style="text-decoration:none;font-size:1.2rem">🏠</a><span>🪙 <b id="coins">0</b></span><button id="snd" aria-label="الصوت">🔊</button></div><div id="toast" hidden></div><canvas id="fx"></canvas><main>
 <section id="home">
 <h1>وصّل من غير تقاطع</h1>
@@ -101,7 +114,7 @@ function say(t,lg,q){if(lg!=='en'||!('speechSynthesis' in window))return;if(!q)s
  u.rate=lg==='ar'?.85:.8;u.pitch=1.05;speechSynthesis.speak(u)}
 const sayBoth=m=>{say(m[0],'ar');say(m[1],'en',1)};
 /* ---- win panel: names + speak ---- */
-window.afterWin=i=>{const m=nameOf(LV[i]);const w=$('wname'),sb=$('spellbtn');
+window.afterWin=i=>{if(window.playerName&&playerName())$('why').textContent='برافو يا '+playerName()+'! '+$('why').textContent;const m=nameOf(LV[i]);const w=$('wname'),sb=$('spellbtn');
  if(!m||!LV[i].art){w.hidden=true;sb.hidden=true;return}
  w.hidden=false;w.innerHTML=`<span class="say">${m[0]}</span><button class="say en">🔊 ${m[1]}</button>`;
  w.children[1].onclick=()=>say(m[1],'en');
@@ -126,11 +139,11 @@ function spTap(b,c){if(b.classList.contains('used'))return;const need=SP.word[SP
  b.classList.add('used');const s=$('spslots').children[SP.pos];s.textContent=c;s.classList.add('ok');sfx('pop');
  SP.pos++;while(SP.word[SP.pos]===' ')SP.pos++;$('spword').textContent=SP.word.slice(0,SP.pos).join('');
  if(SP.pos>=SP.word.length){sfx('ding');
-  if(SP.step===0){$('spdone').textContent='👏 شاطر! كده بالعربي صح';say('شاطر! '+SP.m[0],'ar');SP.step=1;setTimeout(spStep,1700)}
+  if(SP.step===0){$('spdone').textContent='👏 شاطر'+(playerName()?' يا '+playerName():'')+'! كده بالعربي صح';say('شاطر! '+SP.m[0],'ar');SP.step=1;setTimeout(spStep,1700)}
   else spWin()}}
 function spWin(){const l=LV[SP.i];const first=!save.spell[l.name];save.spell[l.name]=1;
  const before=MEDALS.filter(m=>m[3](stats()));if(first){save.coins+=10;}persist();showCoins();
- sfx('win');confetti();$('spdone').textContent='🏆 برافو! كتبت الاسم صح بالعربي والإنجليزي'+(first?' +10 🪙':'');
+ sfx('win');confetti();$('spdone').textContent='🏆 برافو'+(playerName()?' يا '+playerName():'')+'! كتبت الاسم صح بالعربي والإنجليزي'+(first?' +10 🪙':'');
  say('برافو عليك! '+SP.m[0],'ar');say('Great job! '+SP.m[1],'en',1);if(first)setTimeout(()=>{toast('+10 🪙');sfx('coin')},800);
  const got=MEDALS.filter(m=>m[3](stats())&&!before.includes(m));if(got.length)setTimeout(()=>toast('ميدالية جديدة: '+got[0][0]+' '+got[0][1]),2600);
  $('spok').hidden=false;const sb=$('spellbtn');if(sb)sb.textContent='✅ اكتب اسمها'}
@@ -305,12 +318,34 @@ window.openFree=(i,from)=>{openLesson(i);fromArt=from;ghost=false;$('ghost').tex
 })();
 
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
-</script><div id="spell" hidden><div class="card"><button class="x" id="spx" aria-label="قفل">✖</button><img id="spimg" alt=""><div id="spstep"></div><button id="spsay" class="say"></button><div id="spword"></div><div id="spslots" class="slots"></div><div id="sptiles" class="tiles"></div><div id="spdone" role="status"></div><button id="spok" class="p" hidden>تمام 👍</button></div></div>
+</script><div id="who" hidden><div class="card"><div style="font-size:3rem">👋</div><h2 id="wtitle">أهلًا بيك!</h2><p id="wsub">اكتب اسمك عشان نحفظلك نجومك وتقدّمك</p><div id="wlist"></div><input id="wname_in" maxlength="20" placeholder="اسمك إيه؟" autocomplete="off"><button id="wgo" class="p">يلا نلعب ▶</button><button id="wcancel" hidden>رجوع</button></div></div><div id="spell" hidden><div class="card"><button class="x" id="spx" aria-label="قفل">✖</button><img id="spimg" alt=""><div id="spstep"></div><button id="spsay" class="say"></button><div id="spword"></div><div id="spslots" class="slots"></div><div id="sptiles" class="tiles"></div><div id="spdone" role="status"></div><button id="spok" class="p" hidden>تمام 👍</button></div></div>
 <script>
 save.spell=save.spell||{};$('spx').onclick=closeSpell;$('spok').onclick=closeSpell;
 MEDALS.push(['📚','قاموس الصور','اكتب أسماء كل الصور صح بالعربي والإنجليزي',s=>LV.every(l=>!l.art||!nameOf(l)||save.spell[l.name])]);
 (function(){const ol=window.openLesson;window.openLesson=i=>{ol(i);const t=$('ltitle').textContent;const k=LV.findIndex(l=>l.art&&l.name===t);
   const b=$('lspell');b.hidden=!(k>=0&&nameOf(LV[k]));b.onclick=()=>openSpell(k)};
  $('lback').addEventListener('click',()=>{$('lspell').hidden=true})})();
+/* ===== players: name at start, separate saved progress per player ===== */
+(function(){const LS=localStorage;const get=k=>{try{return LS.getItem(k)}catch(e){return null}},set=(k,v)=>{try{v==null?LS.removeItem(k):LS.setItem(k,v)}catch(e){}};
+ let P=[];try{P=JSON.parse(get('wasl_players')||'[]')}catch(e){}let cur=get('wasl_cur');
+ window.playerName=()=>cur||'';
+ const chip=document.createElement('button');chip.id='pchip';chip.setAttribute('aria-label','غيّر اللاعب');$('coinbar').prepend(chip);
+ const paint=()=>{chip.textContent='👤 '+(cur||'اسمك');chip.hidden=false};paint();
+ function choose(name){name=(name||'').trim().replace(/\s+/g,' ').slice(0,20);if(!name){$('wname_in').focus();$('wname_in').style.borderColor='#e53935';return}
+  if(name===cur){$('who').hidden=true;return}
+  const first=!cur;
+  if(cur)set('wasl_p:'+cur,get('wasl1'));
+  if(!P.includes(name))P.push(name);set('wasl_players',JSON.stringify(P));set('wasl_cur',name);
+  const stored=get('wasl_p:'+name);
+  if(first&&!stored){cur=name;paint();$('who').hidden=true;toast('أهلًا يا '+name+' 👋');return}   /* first player keeps progress already on this device */
+  set('wasl1',stored);location.reload()}
+ function openWho(firstTime){$('who').hidden=false;$('wcancel').hidden=!!firstTime;$('wname_in').value='';$('wname_in').style.borderColor='';
+  $('wtitle').textContent=P.length?'مين بيلعب دلوقتي؟':'أهلًا بيك!';$('wsub').textContent=P.length?'اختار اسمك، أو اكتب اسم جديد':'اكتب اسمك عشان نحفظلك نجومك وتقدّمك';
+  $('wlist').replaceChildren(...P.map(n=>{const b=document.createElement('button');b.textContent=n;if(n===cur)b.className='on';b.onclick=()=>choose(n);return b}));
+  setTimeout(()=>{if(!P.length)$('wname_in').focus()},150)}
+ $('wgo').onclick=()=>choose($('wname_in').value);$('wname_in').onkeydown=e=>{if(e.key==='Enter')choose($('wname_in').value)};
+ $('wcancel').onclick=()=>{$('who').hidden=true};chip.onclick=()=>openWho(false);
+ if(!cur)openWho(true);
+})();
 </script>
 </body></html>
