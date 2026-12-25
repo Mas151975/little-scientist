@@ -309,7 +309,8 @@ window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?
 <script>
 save.spell=save.spell||{};$('spx').onclick=closeSpell;$('spok').onclick=closeSpell;
 MEDALS.push(['📚','قاموس الصور','اكتب أسماء كل الصور صح بالعربي والإنجليزي',s=>LV.every(l=>!l.art||!nameOf(l)||save.spell[l.name])]);
-(function(){const of=window.openFree;window.openFree=(i,from)=>{of(i,from);const b=$('lspell');b.hidden=!(from>=0&&nameOf(LV[from]));b.onclick=()=>openSpell(from)};
+(function(){const ol=window.openLesson;window.openLesson=i=>{ol(i);const t=$('ltitle').textContent;const k=LV.findIndex(l=>l.art&&l.name===t);
+  const b=$('lspell');b.hidden=!(k>=0&&nameOf(LV[k]));b.onclick=()=>openSpell(k)};
  $('lback').addEventListener('click',()=>{$('lspell').hidden=true})})();
 </script>
 </body></html>
