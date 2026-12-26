@@ -120,6 +120,17 @@ main{padding-top:58px!important}
 #certimg{width:100%;border-radius:10px;border:1px solid #eee;display:block;margin:6px 0}
 #certprint{display:none}
 @media print{body.printing>*{display:none!important}body.printing #certprint{display:block!important;position:fixed;inset:0}body.printing #certprint img{width:100%;height:auto}@page{size:landscape;margin:8mm}}
+
+body.focus{overflow:hidden}
+body.focus #coinbar{display:none}
+body.focus::before{content:'';position:fixed;inset:0;background:#f6f3ff;z-index:44}
+canvas.fs{position:fixed!important;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);margin:0!important;z-index:45;
+ width:min(98vw,calc((100vh - 70px)*.75))!important;max-width:none!important;width:min(98vw,calc((100dvh - 70px)*.75))!important}
+#fbar{position:fixed;left:0;right:0;bottom:8px;z-index:46;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px}
+#fbar[hidden]{display:none}
+#fbar button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:900;font-size:1rem;background:#fff;color:#3b2a6b;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+#fbar #fdone{background:#22a84a;color:#fff}
+#fbar button.on{background:#8b5cf6;color:#fff}
 </style></head><body><div id="coinbar"><a href="../../#skills" aria-label="البوابة" style="text-decoration:none;font-size:1.2rem">🏠</a><span>🪙 <b id="coins">0</b></span><button id="snd" aria-label="الصوت">🔊</button></div><div id="toast" hidden></div><canvas id="fx"></canvas><main>
 <section id="home">
 <h1>وصّل من غير تقاطع</h1>
@@ -581,5 +592,30 @@ const syncLc=()=>{lc.hidden=$('ghost').hidden;er.hidden=$('ghost').hidden;if(er.
 new MutationObserver(syncLc).observe($('ghost'),{attributes:true,attributeFilter:['hidden']});
 })();
 
+</script>
+<script>
+(function(){
+const bar=document.createElement('div');bar.id='fbar';bar.hidden=true;document.body.appendChild(bar);
+let cur=null;
+const mk=(id,txt,fn)=>{const b=document.createElement('button');b.id=id;b.textContent=txt;b.onclick=fn;return b};
+function tools(){const btns=[mk('fdone','✅ خلصت',exitFocus)];
+ if(cur&&cur.id==='lc'&&!$('ghost').hidden){
+  const e=mk('ferase',$('leraser').textContent,()=>{$('leraser').click();e.textContent=$('leraser').textContent;e.classList.toggle('on',$('leraser').classList.contains('p'))});e.classList.toggle('on',$('leraser').classList.contains('p'));
+  const g=mk('fghost',$('ghost').textContent,()=>{$('ghost').click();g.textContent=$('ghost').textContent});
+  btns.push(e,g)}
+ if(cur&&cur.id==='cv')btns.push(mk('fundo','↩️ تراجع',()=>$('undo').click()),mk('freset','🧹 امسح الكل',()=>$('reset').click()));
+ bar.replaceChildren(...btns)}
+function enterFocus(c){if(cur)return;cur=c;c.classList.add('fs');document.body.classList.add('focus');bar.hidden=false;tools();
+ try{window.scrollTo(0,0)}catch(e){}
+ if(window.lessonRender&&c.id==='lc')try{lessonRender()}catch(e){}}
+function exitFocus(){if(!cur)return;cur.classList.remove('fs');document.body.classList.remove('focus');bar.hidden=true;const c=cur;cur=null;
+ setTimeout(()=>{try{c.scrollIntoView({block:'center'})}catch(e){}},50)}
+window.exitFocus=exitFocus;
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t&&(t.id==='cv'||t.id==='lc'))enterFocus(t)},true);
+/* leave full screen when the puzzle is solved, or when leaving the screen */
+new MutationObserver(()=>{if(!$('win').hidden)exitFocus()}).observe($('win'),{attributes:true,attributeFilter:['hidden']});
+['lback','back'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',exitFocus)});
+new MutationObserver(()=>{if(cur&&cur.id==='lc')tools()}).observe($('ghost'),{attributes:true,attributeFilter:['hidden']});
+})();
 </script>
 </body></html>
