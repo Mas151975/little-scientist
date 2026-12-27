@@ -245,8 +245,10 @@
         '<div id="fe-avs" style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin:8px 0">' + AVATARS.map(function (a, i) { return '<button data-av="' + a + '" style="font-size:1.5rem;border:3px solid ' + (i ? 'transparent' : '#ff6a00') + ';background:#fff;border-radius:12px;padding:2px;cursor:pointer">' + a + '</button>'; }).join('') + '</div>' +
         '<button class="ch c2" data-a="add" style="justify-content:center;margin:4px 0"><div>➕ ضيف</div></button><div class="err"></div></div>' +
         (kids.length ? '<button class="ch c2" data-a="more" style="justify-content:center"><div>➕ ضيف طفل تاني</div></button>' : '<button class="ch c3" data-a="me" style="justify-content:center"><div>لا، أنا اللي هتصفّح</div></button>') +
-        '<p style="margin-top:8px"><a class="lnk" href="' + FAMILY_URL + '">إدارة العيلة</a> · <button class="lnk" data-a="out">تسجيل خروج</button></p>');
+        (FE.isAdmin(u) ? '<a id="fe-adm" target="_top" href="' + FAMILY_URL + 'admin/" style="display:flex;justify-content:space-between;align-items:center;margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#1f2a6b;color:#fff;font-weight:900;text-decoration:none">👥 أعضاء الكوميونيتي <b id="fe-admn" style="background:#fff;color:#1f2a6b;border-radius:99px;padding:0 10px">…</b></a>' : '') +
+        '<p style="margin-top:8px"><a class="lnk" target="_top" href="' + FAMILY_URL + '">إدارة العيلة</a> · <button class="lnk" data-a="out">تسجيل خروج</button></p>');
       var av = AVATARS[0];
+      if (FE.isAdmin(u)) FE._F.db.collection('families').get().then(function (q) { var n = o.querySelector('#fe-admn'); if (n) n.textContent = q.size; }, function () {});
       o.querySelectorAll('#fe-avs button').forEach(function (b) { b.onclick = function () { av = b.dataset.av; o.querySelectorAll('#fe-avs button').forEach(function (x) { x.style.borderColor = x === b ? '#ff6a00' : 'transparent'; }); }; });
       var more = o.querySelector('[data-a=more]'); if (more) more.onclick = function () { o.querySelector('#fe-add').hidden = false; more.hidden = true; o.querySelector('#fe-kn').focus(); };
       o.querySelector('[data-a=add]').onclick = function () {
@@ -276,7 +278,7 @@
   /* site owner only: a floating button with the number of members, opening the dashboard */
   var ADMINS = ['future.experts2000@gmail.com', 'masaudnassef75@gmail.com'];
   FE.isAdmin = function (u) { return !!(u && u.email && ADMINS.indexOf(u.email.toLowerCase()) > -1); };
-  FE.adminBtn = function () {
+  FE.adminBtn = function () { return;
     if (FE.mode() !== 'parent' || document.getElementById('fe-admin')) return;
     FE.user().then(function (u) {
       if (!FE.isAdmin(u) || document.getElementById('fe-admin')) return;
@@ -349,10 +351,14 @@
       var a = document.getElementById('fe-admin'); if (a) a.remove();
       c = document.createElement('button'); c.id = 'fe-chip';
       c.innerHTML = st.kid ? (st.kid.av + ' ' + esc(st.kid.name) + ' <small style="opacity:.6">· تغيير</small>') : st.mode === 'parent' ? '🧑 ' + (esc(st.name) || 'حسابي') : '👤 Register';
-      c.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999';
+      var signed = st.mode === 'parent' || st.mode === 'kid';
+      if (signed) { c.innerHTML = st.kid ? st.kid.av : '🧑'; c.title = st.kid ? st.kid.name : (st.name || 'حسابي'); c.setAttribute('aria-label', c.title); }
+      c.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:9999;font-family:Cairo,Tahoma,sans-serif;direction:rtl;border:0;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,77,.28);' +
+        (signed ? 'width:50px;height:50px;border-radius:50%;padding:0;font-size:26px;line-height:50px;background:#fff;border:3px solid #1f2a6b'
+                : 'border-radius:99px;padding:9px 16px;font-size:14px;font-weight:800;background:#1f2a6b;color:#fff');
       c.onclick = function () { show(st.mode === 'parent' || st.mode === 'kid' ? 'panel' : 'welcome'); };
       document.body.appendChild(c);
-      if (st.admin) {
+      if (false) {
         a = document.createElement('a'); a.id = 'fe-admin'; a.href = FAMILY_URL + 'admin/';
         a.innerHTML = '👥 أعضاء الكوميونيتي <b>' + (st.count == null ? '' : st.count) + '</b>';
         a.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9999;background:#1f2a6b;color:#fff;font:800 15px/1.2 Cairo,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;direction:rtl';
