@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المتابعة | بوابة العالِم الصغير</title>
+<meta name="robots" content="noindex,nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<script src="/family/fe-family.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:#f4f6fb;color:#1b2a44}
+.w{max-width:960px;margin:auto;padding:14px}
+.top{display:flex;justify-content:space-between;align-items:center;background:#0d3b7a;color:#fff;border-radius:18px;padding:12px 16px}
+.top b{font-size:20px}.top a{color:#ffd447;font-weight:800;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.k{background:#fff;border-radius:16px;padding:14px;box-shadow:0 2px 8px rgba(13,59,122,.08)}
+.k small{display:block;color:#6b7a99;font-weight:800}.k b{font-size:34px;color:#0d3b7a;line-height:1.2}.k i{font-style:normal;color:#1fa85a;font-weight:800;font-size:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(13,59,122,.08)}
+h2{margin:0 0 10px;font-size:18px;color:#0d3b7a}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:800}.bar span:first-child{width:120px;flex:none}
+.bar .t{flex:1;background:#eef1f7;border-radius:99px;height:16px;overflow:hidden}.bar .t i{display:block;height:100%;background:linear-gradient(90deg,#ff7a00,#e0287a);border-radius:99px}
+.bar .n{width:36px;text-align:left}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid #eef1f7;text-align:right}th{color:#6b7a99}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:900;font-size:16px;background:#0d3b7a;color:#fff;cursor:pointer}
+.muted{color:#6b7a99;font-weight:700}
+.err{color:#c62828;font-weight:800}
+</style></head><body><div class="w">
+<div class="top"><b>📊 لوحة المتابعة</b><a href="/family/">عيلتي ←</a></div>
+<div id="app"><div class="card">⏳ لحظة…</div></div>
+</div>
+<script>
+const ADMINS=['future.experts2000@gmail.com','masaudnassef75@gmail.com'];
+const $=s=>document.querySelector(s),app=$('#app'),esc=FE.esc;
+const day=864e5, now=Date.now();
+const toMs=t=>t&&t.toDate?t.toDate().getTime():(typeof t==='number'?t:0);
+const fmt=ms=>ms?new Date(ms).toLocaleDateString('ar-EG',{day:'numeric',month:'short',year:'numeric'}):'—';
+function signin(msg){app.innerHTML=`<div class="card"><h2>سجّل دخول بحساب صاحب الموقع</h2><p class="muted">الصفحة دي بتفتح لصاحب الموقع بس.</p><button class="btn" id="si">الدخول بجوجل</button><p class="err">${msg||''}</p></div>`;
+ $('#si').onclick=()=>FE.signIn().then(render,e=>signin(FE.signInError(e)))}
+function bars(obj,total){const ks=Object.keys(obj).sort((a,b)=>obj[b]-obj[a]);if(!ks.length)return '<p class="muted">لسه مفيش.</p>';const mx=Math.max(...ks.map(k=>obj[k]));
+ return ks.map(k=>`<div class="bar"><span>${esc(k)}</span><span class="t"><i style="width:${Math.round(obj[k]/mx*100)}%"></i></span><span class="n">${obj[k]}</span></div>`).join('')}
+function render(){
+ FE.user().then(u=>{
+  if(!u) return signin();
+  if(!ADMINS.includes((u.email||'').toLowerCase())) return app.innerHTML=`<div class="card"><h2>🔒 الصفحة دي لصاحب الموقع بس</h2><p class="muted">إنت داخل بـ ${esc(u.email)}.</p></div>`;
+  const F=FE._F;
+  Promise.all([F.db.collection('families').get(),F.db.collectionGroup('kids').get(),F.db.collection('adults').get().catch(()=>null)]).then(([fq,kq,aq])=>{
+   const fam=[],kids=[],ad=[];fq.forEach(d=>fam.push(Object.assign({id:d.id},d.data())));kq.forEach(d=>kids.push(Object.assign({fam:d.ref.parent.parent.id},d.data())));if(aq)aq.forEach(d=>ad.push(d.data()));
+   const cnt=(arr,ms)=>arr.filter(x=>toMs(x.created)>now-ms).length;
+   const grades={};kids.forEach(k=>{const g=k.grade||'غير محدد';grades[g]=(grades[g]||0)+1});
+   const roles={};ad.forEach(a=>{const r=a.role||'غير محدد';roles[r]=(roles[r]||0)+1});
+   const kidsOf={};kids.forEach(k=>kidsOf[k.fam]=(kidsOf[k.fam]||0)+1);
+   const latest=fam.slice().sort((a,b)=>toMs(b.created||b.last)-toMs(a.created||a.last)).slice(0,15);
+   app.innerHTML=`
+   <div class="grid">
+    <div class="k"><small>👨‍👩‍👧 أولياء الأمور</small><b>${fam.length}</b><i>+${cnt(fam,day)} النهارده</i></div>
+    <div class="k"><small>🧒 الأطفال</small><b>${kids.length}</b><i>+${cnt(kids,day)} النهارده</i></div>
+    <div class="k"><small>👨‍🎓 الكبار (الموقع)</small><b>${ad.length}</b><i>+${cnt(ad,day)} النهارده</i></div>
+    <div class="k"><small>🆕 عائلات آخر 7 أيام</small><b>${cnt(fam,7*day)}</b><i>${cnt(fam,30*day)} في 30 يوم</i></div>
+    <div class="k"><small>🆕 أطفال آخر 7 أيام</small><b>${cnt(kids,7*day)}</b><i>${cnt(kids,30*day)} في 30 يوم</i></div>
+   </div>
+   <div class="card"><h2>🎒 الأطفال حسب الصف</h2>${bars(grades)}<p class="muted">الصف اللي عليه طلب أكتر ومفيش له مناهج لسه، يبقى هو اللي نعمله بعد كده.</p></div>
+   ${ad.length?`<div class="card"><h2>👨‍🎓 الكبار حسب النوع</h2>${bars(roles)}</div>`:''}
+   <div class="card"><h2>🕒 آخر المسجلين</h2><div style="overflow-x:auto"><table><tr><th>الاسم</th><th>الإيميل</th><th>الأطفال</th><th>سجّل</th></tr>
+    ${latest.map(f=>`<tr><td>${esc(f.name)}</td><td>${esc(f.email)}</td><td>${kidsOf[f.id]||0}</td><td>${fmt(toMs(f.created||f.last))}</td></tr>`).join('')||'<tr><td colspan="4" class="muted">لسه مفيش.</td></tr>'}</table></div></div>
+   <p class="muted" style="text-align:center">آخر تحديث: ${new Date().toLocaleTimeString('ar-EG')} · <a href="#" id="rf">حدّث</a></p>`;
+   $('#rf').onclick=e=>{e.preventDefault();render()};
+  },e=>{app.innerHTML=`<div class="card"><h2>⚠️ مش قادر أقرا البيانات</h2><p class="muted">غالبًا قواعد الأمان في Firestore محتاجة تتحدّث (${esc(e&&e.code||'')}).</p></div>`});
+ },()=>app.innerHTML='<div class="card">📡 مشكلة في الاتصال.</div>');
+}
+render();
+</script>
+</body></html>

@@ -19,6 +19,8 @@
   var AVATARS = ['🦁', '🐯', '🐼', '🦊', '🐰', '🐸', '🐵', '🦄', '🐧', '🐬', '🦋', '🌟', '🚀', '⚽', '🎨', '🌸'];
 
   var LS = window.localStorage;
+  /* Google Analytics events (the pages load gtag themselves) */
+  function ga(name, p) { try { if (window.gtag) gtag('event', name, Object.assign({ section: 'kids' }, p || {})); } catch (e) {} }
   function g(k) { try { return LS.getItem(k); } catch (e) { return null; } }
   function s(k, v) { try { v == null ? LS.removeItem(k) : LS.setItem(k, v); } catch (e) {} }
 
@@ -60,9 +62,13 @@
     if (!F) return FE.fb().then(function () { throw { code: 'fe/not-ready' }; });
     var p = new F.fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
     return F.auth.signInWithPopup(p).then(function (r) {
-      var u = r.user;
-      return F.db.doc('families/' + u.uid).set({ name: u.displayName || '', email: u.email || '', last: F.fb.firestore.FieldValue.serverTimestamp() }, { merge: true })
-        .then(function () { return u; }, function () { return u; });
+      var u = r.user, ref = F.db.doc('families/' + u.uid), TS = F.fb.firestore.FieldValue.serverTimestamp();
+      return ref.get().then(function (d) {
+        var isNew = !d.exists, v = { name: u.displayName || '', email: u.email || '', last: TS };
+        if (isNew) v.created = TS;
+        if (isNew) ga('parent_signup');
+        return ref.set(v, { merge: true });
+      }).then(function () { return u; }, function () { return u; });
     });
   };
   FE.signInError = function (e) {
@@ -89,6 +95,7 @@
   FE.addKid = function (name, av, grade) {
     return FE.user().then(function (u) {
       return FE.fb().then(function (F) {
+        ga('kid_added', { grade: grade || 'غير محدد' });
         return kidsCol(F, u.uid).add({ name: name, av: av, grade: grade || '', created: F.fb.firestore.FieldValue.serverTimestamp() });
       });
     });
@@ -169,65 +176,93 @@
     '#fe-ov .kd{border:3px solid #ffd447;background:#fff;border-radius:20px;padding:10px 4px;font:inherit;font-weight:900;color:#2b1d5c;cursor:pointer}#fe-ov .kd span{display:block;font-size:2.6rem}' +
     '#fe-ov .lnk{background:none;border:0;color:#6a3fd1;font:inherit;font-weight:800;margin-top:6px;cursor:pointer;text-decoration:underline}' +
     '#fe-ov .err{color:#c62828;font-weight:800;min-height:1.2em}' +
-    '#fe-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:0;border-radius:99px;padding:5px 12px;font:inherit;font-weight:900;color:#2b1d5c;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}';
+    '#fe-chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:#fff;border:0;border-radius:99px;padding:5px 12px;font:inherit;font-weight:900;color:#2b1d5c;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.15)}';
   function css() { if (document.getElementById('fe-css')) return; var st = document.createElement('style'); st.id = 'fe-css'; st.textContent = CSS; document.head.appendChild(st); }
   function ov(html) { css(); var o = document.getElementById('fe-ov'); if (!o) { o = document.createElement('div'); o.id = 'fe-ov'; document.body.appendChild(o); } o.innerHTML = '<div class="bx">' + html + '</div>'; return o; }
   function close() { var o = document.getElementById('fe-ov'); if (o) o.remove(); }
   FE.close = close;
-  var FAMILY_URL = '/family/';
+  var FAMILY_URL = 'https://kids.future-experts20.com/family/';
+  var ON_KIDS = /(^|\.)kids\.future-experts20\.com$/.test(location.hostname) || location.hostname === '127.0.0.1';
+  function back(fn) { return '<button class="lnk" data-a="back">رجوع</button>'; }
 
+  /* first visit: sign in or guest */
   FE.welcome = function () {
-    var o = ov('<div style="font-size:3rem">👋</div><h2>أهلًا بيك في بوابة العالِم الصغير</h2><p>مين اللي بيدخل دلوقتي؟</p>' +
-      '<button class="ch c2" data-a="kid"><span>🧒</span><div>أنا طفل<small>ادخل باسمك وكمّل نجومك وشهاداتك</small></div></button>' +
-      '<button class="ch c1" data-a="parent"><span>👨‍👩‍👧</span><div>ولي أمر / مدرس<small>سجّل بجوجل وضيف عيالك</small></div></button>' +
-      '<button class="ch c3" data-a="guest"><span>👤</span><div>ضيف<small>العب من غير حساب (التقدّم على الجهاز ده بس)</small></div></button>');
-    o.querySelector('[data-a=kid]').onclick = FE.pickKid;
-    o.querySelector('[data-a=parent]').onclick = function () { location.href = FAMILY_URL; };
-    o.querySelector('[data-a=guest]').onclick = function () { var had = !!FE.kid(); FE.guest().then(function () { had ? location.reload() : close(); }); };
+    FE.fb().catch(function () {});                       // load the SDK now so the Google window can open straight from the tap
+    var o = ov('<div style="font-size:3rem">👋</div><h2>أهلًا بيك في Future Experts20</h2><p>سجّل بحساب جوجل عشان نحفظ تقدّم عيالك ونجومهم وشهاداتهم على أي جهاز، أو ادخل كضيف.</p>' +
+      '<button class="ch c1" data-a="in"><span>🔐</span><div>تسجيل الدخول بجوجل<small>ضغطة واحدة، من غير باسوورد جديد</small></div></button>' +
+      '<button class="ch c3" data-a="guest"><span>👤</span><div>ادخل كضيف<small>اتفرّج والعب براحتك من غير حساب</small></div></button><div class="err"></div>');
+    o.querySelector('[data-a=in]').onclick = function () {
+      var b = this; b.disabled = true;
+      FE.signIn().then(function (u) { if (u) FE.panel(true); }, function (e) { b.disabled = false; o.querySelector('.err').textContent = FE.signInError(e); });
+    };
+    o.querySelector('[data-a=guest]').onclick = function () { var had = !!FE.kid(); FE.guest().then(function () { had ? location.reload() : (close(), FE.refreshChip()); }); };
   };
-  FE.pickKid = function () {
+
+  /* after signing in (and from the name badge): who is using the site now? add children */
+  FE.panel = function (justSignedIn) {
     ov('<div style="font-size:2.4rem">⏳</div><p>لحظة…</p>');
-    FE.kids().then(function (kids) {
-      if (kids == null) {
-        var o = ov('<div style="font-size:3rem">🔐</div><h2>محتاجين بابا أو ماما</h2><p>أول مرة على الجهاز ده، ولي الأمر يسجّل دخول بجوجل مرة واحدة ويضيفك. بعد كده هتدخل بصورتك على طول.</p>' +
-          '<button class="ch c1" data-a="p"><span>👨‍👩‍👧</span><div>تسجيل ولي الأمر</div></button><button class="lnk" data-a="b">رجوع</button>');
-        o.querySelector('[data-a=p]').onclick = function () { location.href = FAMILY_URL; };
-        o.querySelector('[data-a=b]').onclick = FE.welcome; return;
-      }
-      if (!kids.length) {
-        var o2 = ov('<div style="font-size:3rem">🧒</div><h2>لسه مفيش أطفال</h2><p>ولي الأمر يضيف اسمك الأول من صفحة «عيلتي».</p><button class="ch c1" data-a="p"><span>➕</span><div>ضيف طفل</div></button><button class="lnk" data-a="b">رجوع</button>');
-        o2.querySelector('[data-a=p]').onclick = function () { location.href = FAMILY_URL; };
-        o2.querySelector('[data-a=b]').onclick = FE.welcome; return;
-      }
-      var o3 = ov('<h2>إنت مين؟ 😊</h2><p>دوس على صورتك</p><div class="kids">' +
-        kids.map(function (k, i) { return '<button class="kd" data-i="' + i + '"><span>' + (k.av || '🧒') + '</span>' + esc(k.name) + '</button>'; }).join('') +
-        '</div><div class="err"></div><button class="lnk" data-a="b">رجوع</button>');
-      o3.querySelectorAll('.kd').forEach(function (b) {
-        b.onclick = function () {
-          var k = kids[+b.dataset.i]; b.disabled = true;
-          FE.useKid(k).then(function () { location.reload(); }, function () { o3.querySelector('.err').textContent = 'في مشكلة في النت، جرّب تاني'; b.disabled = false; });
-        };
+    Promise.all([FE.user(), FE.kids()]).then(function (r) {
+      var u = r[0], kids = r[1];
+      if (!u) return FE.welcome();
+      var first = (u.displayName || '').split(' ')[0], cur = FE.kid();
+      var o = ov('<h2>أهلًا ' + esc(first) + ' 👋</h2>' +
+        (kids.length ? '<p>مين اللي هيتصفّح دلوقتي؟</p><div class="kids">' +
+          kids.map(function (k, i) { return '<button class="kd" data-i="' + i + '"' + (cur && cur.id === k.id ? ' style="border-color:#1fa85a;background:#eafbf0"' : '') + '><span>' + (k.av || '🧒') + '</span>' + esc(k.name) + '</button>'; }).join('') +
+          '<button class="kd" data-a="me"><span>🧑</span>أنا</button></div>'
+          : '<p>' + (justSignedIn ? 'تمام! ' : '') + 'تحب تضيف أطفال؟ كل طفل بيبقى له اسمه وصورته، وتتحفظ نجومه وشهاداته.</p>') +
+        '<div id="fe-add" ' + (kids.length ? 'hidden' : '') + ' style="text-align:right;background:#fff;border-radius:18px;padding:10px;margin:6px 0">' +
+        '<input id="fe-kn" maxlength="20" placeholder="اسم الطفل" style="width:100%;font:inherit;font-weight:800;font-size:1.05rem;border:3px solid #e3d9b8;border-radius:14px;padding:8px 10px">' +
+        '<div id="fe-avs" style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0">' + AVATARS.map(function (a, i) { return '<button data-av="' + a + '" style="font-size:1.5rem;border:3px solid ' + (i ? 'transparent' : '#ff6a00') + ';background:#fff;border-radius:12px;padding:2px;cursor:pointer">' + a + '</button>'; }).join('') + '</div>' +
+        '<button class="ch c2" data-a="add" style="justify-content:center;margin:4px 0"><div>➕ ضيف</div></button><div class="err"></div></div>' +
+        (kids.length ? '<button class="ch c2" data-a="more" style="justify-content:center"><div>➕ ضيف طفل تاني</div></button>' : '<button class="ch c3" data-a="me" style="justify-content:center"><div>لا، أنا اللي هتصفّح</div></button>') +
+        '<p style="margin-top:8px"><a class="lnk" href="' + FAMILY_URL + '">إدارة العيلة</a> · <button class="lnk" data-a="out">تسجيل خروج</button></p>');
+      var av = AVATARS[0];
+      o.querySelectorAll('#fe-avs button').forEach(function (b) { b.onclick = function () { av = b.dataset.av; o.querySelectorAll('#fe-avs button').forEach(function (x) { x.style.borderColor = x === b ? '#ff6a00' : 'transparent'; }); }; });
+      var more = o.querySelector('[data-a=more]'); if (more) more.onclick = function () { o.querySelector('#fe-add').hidden = false; more.hidden = true; o.querySelector('#fe-kn').focus(); };
+      o.querySelector('[data-a=add]').onclick = function () {
+        var n = o.querySelector('#fe-kn').value.trim().replace(/\s+/g, ' '), b = this;
+        if (!n) { o.querySelector('#fe-add .err').textContent = 'اكتب اسم الطفل'; return; }
+        b.disabled = true; FE.addKid(n, av, '').then(function () { FE.panel(); }, function () { b.disabled = false; o.querySelector('#fe-add .err').textContent = 'حصلت مشكلة، جرّب تاني'; });
+      };
+      o.querySelectorAll('.kd[data-i]').forEach(function (b) {
+        b.onclick = function () { b.disabled = true; FE.useKid(kids[+b.dataset.i]).then(function () { location.reload(); }, function () { b.disabled = false; }); };
       });
-      o3.querySelector('[data-a=b]').onclick = FE.welcome;
-    }, function () { var o = ov('<div style="font-size:3rem">📡</div><p>في مشكلة في الاتصال. اتأكد من النت وجرّب تاني.</p><button class="lnk" data-a="b">رجوع</button>'); o.querySelector('[data-a=b]').onclick = FE.welcome; });
+      o.querySelectorAll('[data-a=me]').forEach(function (b) { b.onclick = function () { var had = !!FE.kid(); FE.leaveKid().then(function () { s('fe_mode', 'parent'); had ? location.reload() : (close(), FE.refreshChip(), FE.adminBtn()); }); }; });
+      o.querySelector('[data-a=out]').onclick = function () { FE.signOut().then(function () { location.reload(); }); };
+    }, function () { var o = ov('<div style="font-size:3rem">📡</div><p>في مشكلة في الاتصال. اتأكد من النت وجرّب تاني.</p><button class="lnk" data-a="back">رجوع</button>'); o.querySelector('[data-a=back]').onclick = close; });
   };
   function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   FE.esc = esc;
 
-  /* a small badge showing who is playing; tapping it lets them switch */
+  /* a small badge showing who is browsing; tapping it opens the panel */
   FE.chipEl = function () {
     css(); var b = document.createElement('button'); b.id = 'fe-chip';
     var k = FE.kid(), m = FE.mode();
-    b.innerHTML = k ? (k.av + ' ' + esc(k.name) + ' <small style="opacity:.6">· تغيير</small>') : m === 'parent' ? '👨‍👩‍👧 عيلتي' : '👤 ضيف <small style="opacity:.6">· دخول</small>';
-    b.onclick = function () { m === 'parent' ? (location.href = FAMILY_URL) : FE.welcome(); };
+    b.innerHTML = k ? (k.av + ' ' + esc(k.name) + ' <small style="opacity:.6">· تغيير</small>') : m === 'parent' ? '🧑 حسابي' : '🔐 تسجيل الدخول';
+    b.onclick = function () { m === 'kid' || m === 'parent' ? FE.panel() : FE.welcome(); };
     return b;
   };
-  /* portal & site pages call FE.start() after the page loads */
+  FE.refreshChip = function () { var c = document.getElementById('fe-chip'); if (c) c.replaceWith(FE.chipEl()); };
+  /* site owner only: a floating button with the number of members, opening the dashboard */
+  var ADMINS = ['future.experts2000@gmail.com', 'masaudnassef75@gmail.com'];
+  FE.isAdmin = function (u) { return !!(u && u.email && ADMINS.indexOf(u.email.toLowerCase()) > -1); };
+  FE.adminBtn = function () {
+    if (FE.mode() !== 'parent' || document.getElementById('fe-admin')) return;
+    FE.user().then(function (u) {
+      if (!FE.isAdmin(u) || document.getElementById('fe-admin')) return;
+      css(); var a = document.createElement('a'); a.id = 'fe-admin'; a.href = FAMILY_URL + 'admin/';
+      a.innerHTML = '👥 أعضاء الكوميونيتي <b>…</b>';
+      a.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9999;background:#1f2a6b;color:#fff;font:800 15px/1.2 Cairo,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;direction:rtl';
+      document.body.appendChild(a);
+      FE._F.db.collection('families').get().then(function (q) { a.querySelector('b').textContent = q.size; }, function () { a.querySelector('b').textContent = ''; });
+    }).catch(function () {});
+  };
+  /* pages call FE.start() after they load */
   FE.start = function (opts) {
     opts = opts || {};
-    var q = location.search;
-    if (/[?&]who=kid/.test(q)) { FE.pickKid(); return; }
     if (!FE.mode()) FE.welcome();
-    else if (FE.kid()) FE.pull().then(function (n) { if (n && opts.onPull) opts.onPull(); }).catch(function () {});
+    else if (FE.kid() && ON_KIDS) FE.pull().then(function (n) { if (n && opts.onPull) opts.onPull(); }).catch(function () {});
+    FE.adminBtn();
+    if (opts.floatChip && !document.getElementById('fe-chip')) { var c = FE.chipEl(); c.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999'; document.body.appendChild(c); }
   };
 })();
