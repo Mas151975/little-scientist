@@ -269,6 +269,8 @@
   /* a small badge showing who is browsing; tapping it opens the panel */
   FE.chipEl = function () {
     css(); var b = document.createElement('button'); b.id = 'fe-chip';
+    var framed = false; try { framed = window.top !== window; } catch (e) { framed = true; }
+    if (framed) b.style.display = 'none';
     var k = FE.kid(), m = FE.mode();
     b.innerHTML = k ? (k.av + ' ' + esc(k.name) + ' <small style="opacity:.6">· تغيير</small>') : m === 'parent' ? '🧑 حسابي' : '👤 Register';
     b.onclick = function () { m === 'kid' || m === 'parent' ? FE.panel() : FE.welcome(); };
@@ -352,12 +354,14 @@
       c = document.createElement('button'); c.id = 'fe-chip';
       c.innerHTML = st.kid ? (st.kid.av + ' ' + esc(st.kid.name) + ' <small style="opacity:.6">· تغيير</small>') : st.mode === 'parent' ? '🧑 ' + (esc(st.name) || 'حسابي') : '👤 Register';
       var signed = st.mode === 'parent' || st.mode === 'kid';
-      if (signed) { c.innerHTML = st.kid ? st.kid.av : '🧑'; c.title = st.kid ? st.kid.name : (st.name || 'حسابي'); c.setAttribute('aria-label', c.title); }
-      c.style.cssText = 'position:fixed;left:14px;bottom:14px;z-index:9999;font-family:Cairo,Tahoma,sans-serif;direction:rtl;border:0;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,77,.28);' +
-        (signed ? 'width:50px;height:50px;border-radius:50%;padding:0;font-size:26px;line-height:50px;background:#fff;border:3px solid #1f2a6b'
-                : 'border-radius:99px;padding:9px 16px;font-size:14px;font-weight:800;background:#1f2a6b;color:#fff');
+      if (signed) { c.textContent = st.kid ? st.kid.name : (st.name || 'حسابي'); c.title = 'حسابي'; }
       c.onclick = function () { show(st.mode === 'parent' || st.mode === 'kid' ? 'panel' : 'welcome'); };
-      document.body.appendChild(c);
+      /* sits in the header next to the search box (phone and computer); floats in the corner only if there is no header */
+      var sf = document.querySelector('form.hdr-search'), slot = sf && sf.parentElement;
+      var base = 'font-family:Cairo,Tahoma,sans-serif;direction:rtl;border:0;cursor:pointer;flex:none;' +
+        ('height:40px;border-radius:99px;padding:0 14px;font-size:14px;font-weight:800;background:#1f2a6b;color:#fff;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis');
+      if (slot) { c.style.cssText = base + ';margin:0 8px'; slot.insertBefore(c, sf.nextSibling); }
+      else { c.style.cssText = base + ';position:fixed;left:14px;bottom:14px;z-index:9999;box-shadow:0 4px 14px rgba(11,31,77,.28)'; document.body.appendChild(c); }
       if (false) {
         a = document.createElement('a'); a.id = 'fe-admin'; a.href = FAMILY_URL + 'admin/';
         a.innerHTML = '👥 أعضاء الكوميونيتي <b>' + (st.count == null ? '' : st.count) + '</b>';
