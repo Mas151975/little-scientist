@@ -620,12 +620,15 @@ function tools(){const btns=[mk('fdone','✅ خلصت',exitFocus)];
   btns.push(e,g)}
  if(cur&&cur.id==='cv')btns.push(mk('fundo','↩️ تراجع',()=>$('undo').click()),mk('freset','🧹 امسح الكل',()=>$('reset').click()));
  bar.replaceChildren(...btns)}
-function enterFocus(c){if(cur)return;cur=c;c.classList.add('fs');document.body.classList.add('focus');bar.hidden=false;tools();
+let _want=0;const _pops=()=>['who','certo','shopo','colo'].some(id=>{const e=$(id);return e&&!e.hidden});
+const tellTop=on=>{const w=(on||_pops())?1:0;if(w===_want)return;_want=w;try{if(window.top!==window)parent.postMessage({lsFocus:w},'*')}catch(e){}};
+function enterFocus(c){if(cur)return;cur=c;tellTop(1);c.classList.add('fs');document.body.classList.add('focus');bar.hidden=false;tools();
  try{window.scrollTo(0,0)}catch(e){}
  if(window.lessonRender&&c.id==='lc')try{lessonRender()}catch(e){}}
-function exitFocus(){if(!cur)return;cur.classList.remove('fs');document.body.classList.remove('focus');bar.hidden=true;const c=cur;cur=null;
+function exitFocus(){if(!cur)return;tellTop(0);cur.classList.remove('fs');document.body.classList.remove('focus');bar.hidden=true;const c=cur;cur=null;
  setTimeout(()=>{try{c.scrollIntoView({block:'center'})}catch(e){}},50)}
 window.exitFocus=exitFocus;
+['who','certo','shopo','colo'].forEach(id=>{const e=$(id);if(e)new MutationObserver(()=>tellTop(!!cur)).observe(e,{attributes:true,attributeFilter:['hidden']})});setTimeout(()=>tellTop(!!cur),300);
 /* the first touch only opens full screen (the board changes size, so a line started now would land in the wrong place);
    the child draws from the next touch */
 document.addEventListener('pointerdown',e=>{const t=e.target;if(window.__noFocus||cur||!t||(t.id!=='cv'&&t.id!=='lc'))return;
