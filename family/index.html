@@ -41,7 +41,9 @@ function signedOut(msg){
  <p>بحساب جوجل بضغطة واحدة، من غير باسوورد جديد. بعدها تضيف عيالك، وكل طفل يدخل بصورته وتتحفظ نجومه وشهاداته على أي جهاز.</p>
  <button class="btn g" id="si">${G} الدخول بحساب جوجل</button><div class="err">${msg||''}</div>
  <p class="muted">بنحفظ اسمك وإيميلك من جوجل، واسم كل طفل وتقدّمه في الألعاب بس. مفيش إعلانات، ومحدش يشوف بيانات عيلتك غيرك.</p></div>`;
- $('#si').onclick=()=>{ $('#si').disabled=true; FE.signIn().then(u=>{ if(u){ try{localStorage.setItem('fe_mode', FE.kid()?'kid':'parent')}catch(e){} render(); } }, e=>signedOut('ما قدرناش نسجّل الدخول: '+(e&&e.code||'جرّب تاني'))); };
+ $('#si').onclick=()=>{ $('#si').disabled=true; FE.signIn().then(u=>{ if(u){ try{localStorage.setItem('fe_mode', FE.kid()?'kid':'parent')}catch(e){} render(); } }, e=>signedOut(FE.signInError(e))); };
+ /* in-app browsers (Facebook, WhatsApp, Instagram) cannot sign in with Google */
+ if(/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger|; wv\)/i.test(navigator.userAgent)) $('.err').textContent='⚠️ إنت فاتح الصفحة من جوه تطبيق (فيسبوك/واتساب). افتحها في Chrome أو Safari عشان الدخول بجوجل يشتغل.';
 }
 function summary(k){ return k.grade? k.grade : ''; }
 function render(){

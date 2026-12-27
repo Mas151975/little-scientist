@@ -38,12 +38,13 @@
   var ready = null;
   function load(src) { return new Promise(function (ok, bad) { var x = document.createElement('script'); x.src = src; x.onload = ok; x.onerror = bad; document.head.appendChild(x); }); }
   FE.fb = function () {
-    if (window.__FE_MOCK) return Promise.resolve(window.__FE_MOCK);
+    if (window.__FE_MOCK) { FE._F = window.__FE_MOCK; return Promise.resolve(window.__FE_MOCK); }
     if (!ready) ready = load(SDK + 'firebase-app-compat.js')
       .then(function () { return Promise.all([load(SDK + 'firebase-auth-compat.js'), load(SDK + 'firebase-firestore-compat.js')]); })
       .then(function () {
         if (!firebase.apps.length) firebase.initializeApp(CONFIG);
-        return { auth: firebase.auth(), db: firebase.firestore(), fb: firebase };
+        FE._F = { auth: firebase.auth(), db: firebase.firestore(), fb: firebase };
+        return FE._F;
       });
     return ready;
   };
@@ -52,19 +53,27 @@
       return new Promise(function (ok) { var off = F.auth.onAuthStateChanged(function (u) { off(); ok(u); }); });
     });
   };
+  /* Google sign-in with a popup only. (The redirect way breaks on phones because the sign-in page lives on
+     another domain.) The popup must open straight from the tap, so the SDK is loaded beforehand (FE.fb()). */
   FE.signIn = function () {
-    return FE.fb().then(function (F) {
-      var p = new F.fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
-      return F.auth.signInWithPopup(p).then(function (r) { return r.user; }, function (e) {
-        if (/popup|operation-not-supported|web-storage/.test(e && e.code || '')) return F.auth.signInWithRedirect(p).then(function () { return null; });
-        throw e;
-      });
-    }).then(function (u) {
-      if (!u) return u;
-      return FE.fb().then(function (F) {
-        return F.db.doc('families/' + u.uid).set({ name: u.displayName || '', email: u.email || '', last: F.fb.firestore.FieldValue.serverTimestamp() }, { merge: true });
-      }).then(function () { return u; });
+    var F = FE._F;
+    if (!F) return FE.fb().then(function () { throw { code: 'fe/not-ready' }; });
+    var p = new F.fb.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: 'select_account' });
+    return F.auth.signInWithPopup(p).then(function (r) {
+      var u = r.user;
+      return F.db.doc('families/' + u.uid).set({ name: u.displayName || '', email: u.email || '', last: F.fb.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .then(function () { return u; }, function () { return u; });
     });
+  };
+  FE.signInError = function (e) {
+    var c = (e && e.code) || '';
+    if (c === 'fe/not-ready') return 'لحظة… دوس على الزرار تاني';
+    if (c === 'auth/popup-blocked') return 'المتصفح منع نافذة جوجل. اسمح بالنوافذ المنبثقة (Pop-ups) للموقع ده وجرّب تاني، أو افتح الموقع في Chrome.';
+    if (c === 'auth/popup-closed-by-user' || c === 'auth/cancelled-popup-request') return 'النافذة اتقفلت قبل ما تختار الحساب. جرّب تاني.';
+    if (c === 'auth/unauthorized-domain') return 'الدومين ده مش مضاف في Firebase.';
+    if (c === 'auth/network-request-failed') return 'في مشكلة في النت، جرّب تاني.';
+    if (c === 'auth/operation-not-supported-in-this-environment' || c === 'auth/web-storage-unsupported') return 'المتصفح ده مش بيدعم الدخول. افتح الموقع في Chrome أو Safari (مش من جوه فيسبوك أو واتساب).';
+    return 'ما قدرناش نسجّل الدخول (' + c + '). جرّب تاني.';
   };
   FE.signOut = function () { return FE.leaveKid().then(function () { return FE.fb(); }).then(function (F) { return F.auth.signOut(); }).then(function () { s('fe_mode', null); }); };
 
