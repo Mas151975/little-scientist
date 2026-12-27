@@ -636,4 +636,24 @@ new MutationObserver(()=>{if(!$('win').hidden)exitFocus()}).observe($('win'),{at
 new MutationObserver(()=>{if(cur&&cur.id==='lc')tools()}).observe($('ghost'),{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
+<script>
+(function(){
+const ev=(n,p)=>{try{if(window.gtag)gtag('event',n,Object.assign({game:'wasl'},p||{}))}catch(e){}};
+const nm=()=>{try{const i=window.lessonNow?lessonNow():-1;return i>=0?getFree().l.name:''}catch(e){return ''}};
+/* a bead puzzle solved */
+const W=$('win');if(W)new MutationObserver(()=>{if(!W.hidden)ev('wasl_puzzle_done')}).observe(W,{attributes:true,attributeFilter:['hidden']});
+/* a lesson drawing finished by joining the beads */
+const M=$('lmsg');if(M)new MutationObserver(()=>{if(/خلّصت الرسمة/.test(M.textContent))ev('wasl_drawing_done',{picture:nm()})}).observe(M,{childList:true,characterData:true,subtree:true});
+/* a drawing made by hand (counted once per picture, when the child moves on to colour it or write its name) */
+let handSent='';const hand=()=>{try{const f=getFree();if(f.free&&f.strokes.length&&handSent!==f.l.name+f.strokes.length){handSent=f.l.name+f.strokes.length;ev('wasl_hand_drawing',{picture:f.l.name})}}catch(e){}};
+['lcolor','lspell'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',hand,true)});
+/* every colouring action: a bucket fill, a brush stroke or a stamp */
+const C=$('colc');if(C)C.addEventListener('pointerdown',()=>{const t=document.querySelector('#tools [data-tool].on');ev('wasl_coloring',{tool:t?t.dataset.tool:''})});
+/* pictures saved, certificates */
+const S=$('csave');if(S)S.addEventListener('click',()=>ev('wasl_picture_saved'));
+const cs=$('certsave');if(cs)cs.addEventListener('click',()=>ev('wasl_certificate_saved'));
+const cp=$('certprt');if(cp)cp.addEventListener('click',()=>ev('wasl_certificate_printed'));
+const sd=$('spdone');if(sd)sd.addEventListener('click',()=>ev('wasl_name_spelled'));
+})();
+</script>
 <script>if(window.FE&&FE.kid()){const c=document.getElementById("pchip");if(c){c.onclick=()=>location.href="/"}}</script></body></html>
