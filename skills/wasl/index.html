@@ -126,7 +126,7 @@ body.focus{overflow:hidden}
 body.focus #coinbar{display:none}
 body.focus::before{content:'';position:fixed;inset:0;background:#f6f3ff;z-index:44}
 canvas.fs{position:fixed!important;left:50%;top:calc(50% - 26px);transform:translate(-50%,-50%);margin:0!important;z-index:45;
- width:min(98vw,calc((100vh - 70px)*.75))!important;max-width:none!important;width:min(98vw,calc((100dvh - 70px)*.75))!important}
+ width:min(100vw,calc((100vh - 64px)*.75))!important;max-width:none!important;width:min(100vw,calc((100dvh - 64px)*.75))!important;border-radius:0!important;border-left:0!important;border-right:0!important}
 #fbar{position:fixed;left:0;right:0;bottom:8px;z-index:46;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 8px}
 #fbar[hidden]{display:none}
 #fbar button{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:900;font-size:1rem;background:#fff;color:#3b2a6b;box-shadow:0 3px 10px rgba(0,0,0,.18)}
@@ -136,13 +136,26 @@ canvas.fs{position:fixed!important;left:50%;top:calc(50% - 26px);transform:trans
 html:has(body.focus),body.focus{overflow:hidden!important;overscroll-behavior:none;touch-action:none}
 body.focus #fbar{touch-action:manipulation}
 #learn,#game{overscroll-behavior-y:contain}
-#colw{max-width:min(330px,calc((100dvh - 400px)*.75))}
-#pal{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:10px auto;max-width:340px}
-#pal button{width:44px;height:44px;border-radius:50%;border:0;box-shadow:inset -4px -5px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.35),0 2px 5px rgba(0,0,0,.2);cursor:pointer;transition:transform .12s;position:relative}
-#pal button.on{transform:scale(1.18);box-shadow:inset -4px -5px 0 rgba(0,0,0,.18),inset 4px 4px 0 rgba(255,255,255,.35),0 0 0 3px #fff,0 0 0 6px #3b2a6b}
-#pal button.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 20px/1 sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.7)}
-#tools{gap:8px}
-#tools button{font-size:1.05rem;padding:9px 14px;border-radius:14px}
+/* no frame around the drawing boards: more room to draw */
+canvas.fs{border:0!important;box-shadow:none!important}
+@media(max-width:600px){#lc,#cv{border:0;border-radius:6px;box-shadow:0 1px 6px rgba(59,42,107,.15);margin:4px auto}}
+/* colouring: the whole screen is the board, small colours and tools along the bottom */
+#colo{padding:0;background:#f6f3ff}
+#colo>.box{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;box-shadow:none;background:#f6f3ff;padding:0 0 calc(4px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;overflow:hidden;box-sizing:border-box}
+#colo h2{display:none}
+#colo .x{top:8px;left:8px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+#colw{flex:1 1 auto;min-height:0;width:100%;max-width:none!important;display:flex;align-items:center;justify-content:center;margin:0}
+#colc{width:min(100%,calc((100dvh - 150px)*.75))!important;height:auto;border:0!important;border-radius:0}
+#pal{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,22px);grid-auto-columns:22px;gap:4px;overflow-x:auto;justify-content:safe center;margin:4px 0 2px;padding:4px 6px;max-width:none;scrollbar-width:none}
+#pal::-webkit-scrollbar{display:none}
+#pal button{width:22px;height:22px;border:0;border-radius:50%;box-shadow:inset -2px -2px 0 rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);cursor:pointer;position:relative;padding:0}
+#pal button.on{transform:scale(1.25);z-index:1;box-shadow:0 0 0 2px #fff,0 0 0 4px #3b2a6b}
+#pal button.on::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:900 12px/1 sans-serif;text-shadow:0 0 2px #000,0 0 2px #000}
+#colo #tools{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;justify-content:safe center;scrollbar-width:none}
+#colo #tools button{flex:none;font-size:.78rem;padding:4px 8px;border-radius:10px}
+#stamps{margin-top:3px}#stamps button{font-size:1.1rem}
+#colo .row{margin:3px 0 0!important;justify-content:center}
+#colo #csave{padding:5px 14px;font-size:.85rem}
 </style></head><body><div id="coinbar"><a href="../../#skills" aria-label="البوابة" style="text-decoration:none;font-size:1.2rem">🏠</a><span>🪙 <b id="coins">0</b></span><button id="snd" aria-label="الصوت">🔊</button></div><div id="toast" hidden></div><canvas id="fx"></canvas><main>
 <section id="home">
 <h1>وصّل من غير تقاطع</h1>
@@ -502,8 +515,8 @@ const paint=document.createElement('canvas');paint.width=W;paint.height=H;const 
 const lines=document.createElement('canvas');lines.width=W;lines.height=H;const lx=lines.getContext('2d');
 const tpl=document.createElement('canvas');tpl.width=W;tpl.height=H;const tx=tpl.getContext('2d');
 let tool='fill',color='#ff5252',undo=[],stampE='⭐',colName='',showTpl=false;
-const BASE=['#ff5252','#ff9800','#ffeb3b','#8bc34a','#26a69a','#42a5f5','#7e57c2','#ec407a','#8d6e63','#ffffff'];
-const EXTRA=['#b71c1c','#ffcdd2','#ffe0b2','#fff9c4','#1b5e20','#c8e6c9','#0d47a1','#bbdefb','#4a148c','#e1bee7','#212121','#9e9e9e'];
+const BASE=['#ffcdd2','#f44336','#b71c1c','#ffe0b2','#ff9800','#e65100','#fff9c4','#ffeb3b','#f9a825','#c8e6c9','#4caf50','#1b5e20','#bbdefb','#2196f3','#0d47a1','#e1bee7','#9c27b0','#4a148c','#f8bbd0','#e91e63','#880e4f','#d7ccc8','#795548','#3e2723','#ffffff','#9e9e9e','#212121'];
+const EXTRA=['#b2dfdb','#009688','#004d40','#b3e5fc','#03a9f4','#01579b','#f0f4c3','#cddc39','#827717','#ffe0bd','#e0ac69','#8d5524'];
 function pal(){const cols=BASE.concat(save.shop.own.box?EXTRA:[]);$('pal').replaceChildren(...cols.map(c=>{const b=document.createElement('button');b.style.background=c;if(c===color)b.className='on';b.onclick=()=>{color=c;pal()};b.setAttribute('aria-label','لون');return b}));
  $('tstamp').hidden=!save.shop.own.stamp;$('stamps').replaceChildren(...['⭐','❤️','🌸','🦋','☀️','🎈'].map(s=>{const b=document.createElement('button');b.textContent=s;if(s===stampE)b.className='on';b.onclick=()=>{stampE=s;pal()};return b}));$('stamps').hidden=tool!=='stamp'}
 function comp(){cx.fillStyle='#fff';cx.fillRect(0,0,W,H);cx.drawImage(paint,0,0);if(showTpl){cx.save();cx.globalAlpha=.45;cx.drawImage(tpl,0,0);cx.restore()}cx.drawImage(lines,0,0)}
@@ -621,7 +634,9 @@ function tools(){const btns=[mk('fdone','✅ خلصت',exitFocus)];
  if(cur&&cur.id==='cv')btns.push(mk('fundo','↩️ تراجع',()=>$('undo').click()),mk('freset','🧹 امسح الكل',()=>$('reset').click()));
  bar.replaceChildren(...btns)}
 let _want=0;const _pops=()=>['who','certo','shopo','colo'].some(id=>{const e=$(id);return e&&!e.hidden});
-const tellTop=on=>{const w=(on||_pops())?1:0;if(w===_want)return;_want=w;try{if(window.top!==window)parent.postMessage({lsFocus:w},'*')}catch(e){}};
+const fsOn=()=>{try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen&&matchMedia('(pointer:coarse)').matches)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}};
+const fsOff=()=>{try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}};
+const tellTop=on=>{const w=(on||_pops())?1:0;if(w===_want)return;_want=w;if(cur||!$('colo').hidden)fsOn();else if(!w)fsOff();try{if(window.top!==window)parent.postMessage({lsFocus:w},'*')}catch(e){}};
 function enterFocus(c){if(cur)return;cur=c;tellTop(1);c.classList.add('fs');document.body.classList.add('focus');bar.hidden=false;tools();
  try{window.scrollTo(0,0)}catch(e){}
  if(window.lessonRender&&c.id==='lc')try{lessonRender()}catch(e){}}
