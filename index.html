@@ -87,8 +87,8 @@ window.addEventListener("load",()=>{const c=document.getElementById("fechip");if
 
 /* ===== ألعاب تنمية المهارات: كل ما نعمل لعبة جديدة نضيفها هنا ===== */
 const SKILLS=[
- {e:"✏️",c:"#ffe3c4",title:"وصّل من غير تقاطع",t:"رسم · تفكير · كلمات عربي وإنجليزي",url:"skills/wasl/",key:"wasl1",isNew:1},
- {e:"🧠",c:"#d6e8ff",title:"ألغاز وذاكرة",t:"قريبًا"},{e:"🎨",c:"#ffd6e2",title:"تلوين وإبداع",t:"قريبًا"}];
+ {e:"🎨",c:"#ffe3c4",title:"الفنان الصغير",t:"ارسم · لوّن · وصّل · كلمات عربي وإنجليزي",url:"skills/wasl/",key:"wasl1",isNew:1},
+ {e:"🧠",c:"#d6e8ff",title:"ألغاز وذاكرة",t:"قريبًا"}];
 function skProg(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(v&&v.stars){return{st:Object.values(v.stars).reduce((a,b)=>a+b,0),co:v.coins||0}}}catch(e){}return null}
 function renderSk(){$("#skgrid").innerHTML=SKILLS.map(it=>{const ready=!!it.url;const p=ready?skProg(it.key):null;
  return `<div class="card${ready?"":" soon"}">${it.isNew?'<span class="badge">جديد</span>':""}<div class="ci" style="--c:${it.c}">${it.e}</div><h3>${it.title}</h3><div class="t">${it.t}</div>
