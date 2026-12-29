@@ -168,7 +168,7 @@ canvas.fs{border:0!important;box-shadow:none!important}
 #stamps{margin-top:3px}#stamps button{font-size:1.1rem}
 #colo .row{margin:3px 0 0!important;justify-content:center}
 #colo #csave{padding:5px 14px;font-size:.85rem}
-</style></head><body><div id="coinbar"><a href="../../#skills" aria-label="البوابة" style="text-decoration:none;font-size:1.2rem">🏠</a><span>🪙 <b id="coins">0</b></span><button id="snd" aria-label="الصوت">🔊</button></div><div id="toast" hidden></div><canvas id="fx"></canvas><main>
+@keyframes nudge{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,122,0,.7)}50%{transform:scale(1.08);box-shadow:0 0 0 10px rgba(255,122,0,0)}}.nudge{animation:nudge .9s ease-in-out 4}</style></head><body><div id="coinbar"><a href="../../#skills" aria-label="البوابة" style="text-decoration:none;font-size:1.2rem">🏠</a><span>🪙 <b id="coins">0</b></span><button id="snd" aria-label="الصوت">🔊</button></div><div id="toast" hidden></div><canvas id="fx"></canvas><main>
 <section id="home">
 <h1>🎨 الفنان الصغير</h1>
 <div class="row" id="tabs"><button data-t="t-art">🎨 لوحات</button><button data-t="t-learn">✏️ اتعلّم ترسم</button><button data-t="t-classic">🧩 وصّل من غير تقاطع</button></div>
@@ -285,8 +285,7 @@ function paint(c,l){c.lineCap=c.lineJoin='round';for(const s of l.f){c.beginPath
  for(const [x,y,r] of l.e){c.fillStyle='#1f1b3a';c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(x+r/3,y-r/3,r/3,0,7);c.fill()}}
 const passes=(path,b)=>path.some((q,i)=>i&&segD(b,path[i-1],q)<=11);
 function draw(){const l=LV[n];g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,360,480);
- if(solved&&l.im){const io=imgObj(l);if(io&&io.complete){g.fillStyle='#fff';g.fillRect(0,0,360,480);g.drawImage(io,...l.im);g.globalAlpha=.35;for(const k in paths)line(paths[k],COL[k],5);g.globalAlpha=1;return}if(io)io.onload=()=>draw()}
- if(solved&&l.f){paint(g,l);return}
+  if(solved&&l.f){paint(g,l);return}
  if(solved&&l.art){l.o.forEach((p,k)=>line(p,COL[k],8));l.e.forEach(([x,y,r])=>{g.fillStyle='#1f1b3a';g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(x+r/3,y-r/3,r/4,0,7);g.fill()});return}
  g.fillStyle='#4a4766';l.w.forEach(r=>g.fillRect(...r));
  for(const k in paths)line(paths[k],COL[k],6);
@@ -331,7 +330,7 @@ function check(){const l=LV[n];if(order.length<l.p.length)return;solved=true;
  const got=MEDALS.filter(m=>m[3](stats())&&!before.includes(m));
  $('stars').textContent=starStr(s);{const im=imgOf(LV[n]);$('winimg').hidden=!(LV[n].art&&im);if(im)$('winimg').src=im}
  draw();$('why').textContent=(LV[n].art?'طلعت '+LV[n].name+'! ':'')+(s===3?'ممتاز! خطوط قصيرة وذكية':hinted?'بالتلميح أقصى حاجة نجمتين':'برافو! خطوط أقصر = نجوم أكتر')+(earn?` | +${earn} 🪙`:'')+got.map(m=>` | ميدالية جديدة: ${m[0]} ${m[1]}`).join('');
- $('next').hidden=n===LV.length-1||n===A0-1;$('drawme').hidden=!LV[n].art;$('win').hidden=false;window.afterWin&&afterWin(n);$('msg').textContent='';$('win').scrollIntoView({block:'nearest'})}
+ $('next').hidden=n===LV.length-1||n===A0-1;$('drawme').hidden=!LV[n].art;$('win').hidden=false;window.afterWin&&afterWin(n);$('msg').textContent='';setTimeout(()=>{if(!document.body.classList.contains('focus'))showNext($('win'))},350)}
 $('back').onclick=home;
 $('drawme').onclick=()=>window.openFree(3+(n-A0),n);
 $('reset').onclick=clear;
@@ -389,7 +388,7 @@ function render(ball){const l=list[cl];x.setTransform(2,0,0,2,0,0);x.clearRect(0
 function step(){const l=list[cl];cancelAnimationFrame(anim);down=false;c.last=null;
  if(st>=0){done.add(st);$('lmsg').textContent=`برافو! وصّلت ${CN[st]} ✓`;st=-1}
  else $('lmsg').textContent='دوّر على دايرتين بنفس اللون ووصّلهم';
- if(done.size>=l.s.length){$('lmsg').textContent='شاطر! ⭐ خلّصت الرسمة';if(!save.learn[l.name]){save.coins+=5;showCoins();toast('+5 🪙');sfx('coin')}save.learn[l.name]=1;try{localStorage.setItem('wasl1',JSON.stringify(save))}catch(e){}}
+ if(done.size>=l.s.length){$('lmsg').textContent='شاطر! ⭐ خلّصت الرسمة';setTimeout(()=>{if(window.exitFocus&&document.body.classList.contains('focus'))exitFocus();setTimeout(()=>showNext($('free')),250)},900);if(!save.learn[l.name]){save.coins+=5;showCoins();toast('+5 🪙');sfx('coin')}save.learn[l.name]=1;try{localStorage.setItem('wasl1',JSON.stringify(save))}catch(e){}}
  render()}
 function pick(k,rev){const l=list[cl];st=k;idx=0;pts=resample(l.s[k]);if(rev)pts.reverse();bh=(l.b[k]||[]).map(b=>{const j=pts.findIndex(q=>near(q,b,9));return j<0?1e9:j});$('lmsg').textContent=`اللون ${CN[k]}: ${l.t[k]||'ارسم الخط'}`;render()}
 function mode(f){freeReward();free=f;strokes=[];$('ghost').hidden=!f;$('show').hidden=f;$('free').textContent=f?'ارجع للدرس':'ارسمها لوحدك';if(f){cancelAnimationFrame(anim);$('lmsg').textContent='ارسمها من دماغك، وبصّ على الصورة الصغيرة';render()}else{st=-1;done=new Set();step()}}
@@ -653,7 +652,7 @@ function enterFocus(c){if(cur)return;cur=c;tellTop(1);c.classList.add('fs');docu
  try{window.scrollTo(0,0)}catch(e){}
  if(window.lessonRender&&c.id==='lc')try{lessonRender()}catch(e){}}
 function exitFocus(){if(!cur)return;tellTop(0);cur.classList.remove('fs');document.body.classList.remove('focus');bar.hidden=true;const c=cur;cur=null;
- setTimeout(()=>{try{c.scrollIntoView({block:'center'})}catch(e){}},50)}
+ setTimeout(()=>{try{const nx=window.__nextStep&&__nextStep();if(nx)showNext(nx);else c.scrollIntoView({block:'center'})}catch(e){}},80)}
 window.exitFocus=exitFocus;
 ['who','certo','shopo','colo'].forEach(id=>{const e=$(id);if(e)new MutationObserver(()=>tellTop(!!cur)).observe(e,{attributes:true,attributeFilter:['hidden']})});setTimeout(()=>tellTop(!!cur),300);
 /* the first touch only opens full screen (the board changes size, so a line started now would land in the wrong place);
@@ -667,6 +666,11 @@ new MutationObserver(()=>{if(cur&&cur.id==='lc')tools()}).observe($('ghost'),{at
 })();
 </script>
 <script>
+/* after each step, bring the next thing to do onto the screen and make it pulse, so a new child knows what comes next */
+window.showNext=el=>{if(!el)return;const isB=el.matches('button');try{el.scrollIntoView({behavior:'smooth',block:isB?'center':'start'})}catch(e){el.scrollIntoView()}
+ const b=isB?el:(el.querySelector('#next:not([hidden])')||el.querySelector('button:not([hidden])'));if(b){b.classList.remove('nudge');void b.offsetWidth;b.classList.add('nudge');setTimeout(()=>b.classList.remove('nudge'),4200)}};
+window.__nextStep=()=>{if(!$('game').hidden&&!$('win').hidden)return $('win');return null};
+</script><script>
 (function(){
 const ev=(n,p)=>{try{if(window.gtag)gtag('event',n,Object.assign({game:'wasl'},p||{}))}catch(e){}};
 const nm=()=>{try{const i=window.lessonNow?lessonNow():-1;return i>=0?getFree().l.name:''}catch(e){return ''}};
