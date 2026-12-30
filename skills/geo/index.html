@@ -104,9 +104,10 @@ body.focus::before{content:'';position:fixed;inset:0;background:#fff;z-index:55}
 .life .li.bump{animation:liBump .4s;animation-delay:0s!important}
 @keyframes liIn{from{opacity:0;transform:scale(.4)}}@keyframes liBump{0%{opacity:1;transform:scale(1)}50%{opacity:1;transform:scale(1.15) rotate(-4deg)}100%{opacity:1;transform:none}}
 
-#shop{position:fixed;inset:0;z-index:90;background:rgba(20,16,50,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:14px}
+#shop{position:fixed;inset:0;z-index:90;background:rgba(20,16,50,.45);display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:14px 14px 40px}
+#shop *{touch-action:pan-y}
 #shop[hidden]{display:none}
-#shopbox{width:min(460px,100%);margin:auto 0;padding:12px 14px}
+#shopbox{width:min(460px,100%);margin:0 auto;padding:12px 14px}
 #shopbox .shead{display:flex;align-items:center;gap:8px}#shopbox .shead b{flex:1;font-size:1.3rem}#shopbox .shead span{font-weight:800;background:#fff3d6;border-radius:999px;padding:4px 12px}
 #shopbox .shead button{min-height:0;padding:4px 10px}
 #shopbox .snote{margin:6px 0;color:#6b5aa6;font-weight:700;font-size:.9rem}
@@ -331,7 +332,7 @@ function recognize(p){let L=0;for(let i=1;i<p.length;i++)L+=D(p[i-1],p[i]);if(L<
 function cycle(){const segs=items.filter(i=>i.t==='ruler'),s=segs[segs.length-1],key=q=>q.join();
  const walk=(at,path,used)=>{if(key(at)===key(s.a)&&path.length>=3)return path;if(path.length>7)return null;for(const e of segs){if(used.has(e))continue;const nx=key(e.a)===key(at)?e.b:key(e.b)===key(at)?e.a:null;if(!nx)continue;const r=walk(nx,[...path,at],new Set([...used,e]));if(r)return r}return null};
  return walk(s.b,[s.a],new Set([s]))}
-function announce(n,en){last=n;window.onShape&&onShape(n,en);$('dname').innerHTML=`${n} · <bdi>${en}</bdi>`;const s=SOLID[n];$('d3').hidden=!s;if(s)$('d3').textContent=`🧊 حوّله لـ ${s[1]}`;
+function announce(n,en){if(en&&n!==last)try{window.speakEn&&speakEn(en)}catch(e){}last=n;window.onShape&&onShape(n,en);$('dname').innerHTML=`${n} · <bdi>${en}</bdi>`;const s=SOLID[n];$('d3').hidden=!s;if(s)$('d3').textContent=`🧊 حوّله لـ ${s[1]}`;
  found.add(n);save.found=[...found];store()}
 function hide(){cancelAnimationFrame(an);an=0;const L=document.getElementById('dlife');if(L)L.hidden=true}
 function header(){panel(x,[[$('dname').textContent,'#1f6fd1',20],[$('dhint').textContent,'#1f2a44',13]])}
@@ -368,7 +369,7 @@ for(const b of $('dtools').children)b.onclick=()=>{mode=b.dataset.m;for(const o 
 const reset=()=>{last=null;$('dname').textContent='ارسم وأنا أقولك اسمه';$('d3').hidden=true};
 $('dundo').onclick=()=>{hide();items.pop();reset();draw()};$('dclear').onclick=()=>{hide();items=[];reset();draw()};
 $('d3').onclick=()=>{const s=SOLID[last];if(!s)return;solid(s[0]);$('dname').innerHTML=`${s[1]} · <bdi>${s[2]}</bdi>`};
-$('dsay').onclick=()=>{try{speechSynthesis.cancel();const en=$('dname').textContent.split(' · ')[1];if(en)setTimeout(()=>{const u=new SpeechSynthesisUtterance(en);u.lang='en-US';speechSynthesis.speak(u)},80)}catch(e){}};
+$('dsay').onclick=()=>{try{speechSynthesis.cancel();const en=$('dname').textContent.split(' · ')[1];if(en)window.speakEn&&speakEn(en)}catch(e){}};
 $('dback').onclick=()=>{hide();home()};
 window.openDesign=()=>{$('home').hidden=true;$('design').hidden=false;reset();draw();scrollTo(0,0)};
 window.recognizeShape=recognize;window.redrawDesign=draw;
@@ -619,14 +620,14 @@ window.gridC=()=>window.__grid||'#e8eef7';
 function shopUI(){const S=sh(),box=$('shopbox');box.innerHTML=`<div class="shead"><b>🛒 متجر المهندس</b><span>🪙 ${save.coins||0}</span><button id="shopx">✖</button></div><p class="snote">كل ⭐ بتاخدها = ٥ 🪙 تشتري بيهم حاجات جديدة</p>`+
  SHOP.map(([k,t,items])=>`<h3>${t}</h3><div class="sgrid">`+items.map(([id,e,name,price,val])=>{const own=k==='help'?false:S.own[k+':'+id],on=S[k]===id;
   return `<button class="sitem ${on?'on':''}" data-k="${k}" data-id="${id}" data-p="${price}">${val&&val[0]==='#'&&k==='pens'?`<i style="background:${val}"></i>`:''}<span class="se">${e}</span><b>${name}</b><small>${k==='help'?`عندك ${S.hints} · `:''}${on?'✔ مستخدم':own?'استخدمه':price?price+' 🪙':'مجاني'}</small></button>`}).join('')+'</div>').join('');
- $('shopx').onclick=()=>{box.parentNode.hidden=true;try{home()}catch(_){}};
+ $('shopx').onclick=()=>{box.parentNode.hidden=true;document.documentElement.style.overflow='';try{home()}catch(_){}};
  box.querySelectorAll('.sitem').forEach(b=>b.onclick=()=>{const{k,id}=b.dataset,p=+b.dataset.p;
   if(k==='help'){if((save.coins||0)<p){noMoney(b,p);return}save.coins-=p;S.hints++;sfx('coin');toast('💡 تلميح جديد!');ev('geo_shop_buy',{item:'hint'})}
   else if(S.own[k+':'+id]){S[k]=id;sfx('pop')}
   else{if((save.coins||0)<p){noMoney(b,p);return}save.coins-=p;S.own[k+':'+id]=1;S[k]=id;sfx('win');confetti();toast('اشتريته! 🎉');ev('geo_shop_buy',{item:k+':'+id})}
   store();showCoins();shopUI()})}
 function noMoney(b,p){sfx('err');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(`محتاج ${p-(save.coins||0)} 🪙 كمان… العب مستويات وخد نجوم ⭐`)}
-window.openShop=()=>{$('shop').hidden=false;shopUI();ev('geo_shop_open',{})};
+window.openShop=()=>{$('shop').hidden=false;document.documentElement.style.overflow='hidden';shopUI();ev('geo_shop_open',{})};
 /* 💡 hint button above the tool tray */
 window.hintBtn=()=>{let h=$('hintb');if(!h){h=document.createElement('button');h.id='hintb';$('ptray').before(h);h.onclick=useHint}const S=sh(),s=M[cur]&&M[cur].steps[si];h.hidden=!s||QT.includes(s.t)||!$('cv').classList.contains('locked');h.textContent=`💡 تلميح (${S.hints})`};
 function useHint(){const S=sh();if(!S.hints){toast('مفيش تلميحات… اشتري من 🛒 المتجر');return}const s=M[cur].steps[si],b=document.querySelector(`#ptray button[data-m="${s.t}"]`)||$('ptraycab');if(!b)return;S.hints--;store();b.classList.add('glow');setTimeout(()=>b.classList.remove('glow'),2500);sfx('pop');hintBtn();ev('geo_hint',{})}
