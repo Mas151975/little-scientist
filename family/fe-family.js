@@ -17,7 +17,7 @@
   var KIDS_ORIGIN = SELF ? new URL(SELF).origin : 'https://kids.future-experts20.com';
   var SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
   /* game saves that follow the child */
-  var SYNC = ['ls_sci4t1', 'ls_math4t1', 'ls_sci5t1', 'ls_sci6t1', 'wasl1'];
+  var SYNC = ['ls_sci4t1', 'ls_math4t1', 'ls_sci5t1', 'ls_sci6t1', 'wasl1', 'geo1'];
   var AVATARS = ['🦁', '🐯', '🐼', '🦊', '🐰', '🐸', '🐵', '🦄', '🐧', '🐬', '🦋', '🌟', '🚀', '⚽', '🎨', '🌸'];
 
   var LS = window.localStorage;

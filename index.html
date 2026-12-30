@@ -23,13 +23,13 @@ window.ga_ev=function(n,p){try{var o={game:'portal'};for(var k in p||{})o[k]=p[k
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .card{background:#fffaf0;border-radius:22px;border:4px solid #ffd447;padding:14px;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:0 8px 0 #e0b21a}
 .card.soon{border-color:#b8c0cc;box-shadow:0 8px 0 #8d96a5;background:#eef1f6}
-.ci{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:38px;background:var(--c)}
+#skgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}#skgrid .soon{grid-column:1/-1}.mc h3{text-align:center;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.25)}.cm{margin:-14px -14px 4px;height:150px;border-radius:18px 18px 0 0;background:transparent;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}.cm img{height:142px;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}.ci{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:38px;background:var(--c)}
 .card h3{margin:0;font-size:20px}.card .t{font-weight:800;color:#8a6d3b}.soon .t{color:#6b7484}
 .pr{height:12px;border-radius:99px;background:#eadfbe;overflow:hidden}.pr i{display:block;height:100%;background:linear-gradient(90deg,#34d27a,#1fa85a)}
 .st{display:flex;gap:10px;font-weight:900;align-items:center}.st img{width:22px;height:22px}
 .go{margin-top:auto;display:block;text-align:center;text-decoration:none;border-radius:16px;padding:11px;font-weight:900;font-size:17px;color:#fff;background:linear-gradient(#34d27a,#1fa85a);box-shadow:0 5px 0 #14783f}
 .soon .go{background:#b8c0cc;box-shadow:0 5px 0 #8d96a5;pointer-events:none}
-.badge{position:absolute;top:10px;left:10px;background:#ff3d7f;color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:3px 10px}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:#ff3d7f;color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:3px 10px}
 .foot{text-align:center;color:#cfe0ff;font-weight:700;margin:22px 0 8px}.foot a{color:#ffd447}
 @media(max-width:640px){.hero{grid-template-columns:1fr;text-align:center}.kids{justify-content:center}.kids img{width:90px}.hero h1{font-size:28px}.hero p{font-size:15px}
  .hero{padding:16px 14px;margin:10px 0}.kids img{width:70px}.hero h1{font-size:24px}.hero p{font-size:14px;line-height:1.7}
@@ -38,8 +38,8 @@ window.ga_ev=function(n,p){try{var o={game:'portal'};for(var k in p||{})o[k]=p[k
  .grid{grid-template-columns:1fr 1fr;gap:10px}
  .card{padding:10px;gap:5px;border-width:3px;border-radius:16px;box-shadow:0 5px 0 #e0b21a}
  .card.soon{box-shadow:0 4px 0 #8d96a5}
- .card:not(.soon){grid-column:1/-1}
- .ci{width:42px;height:42px;font-size:24px;border-radius:12px}
+ .card:not(.soon):not(.mc){grid-column:1/-1}
+ .cm{margin:-10px -10px 2px;height:104px;border-radius:13px 13px 0 0}.cm img{height:98px}.mc h3{font-size:15px}.mc .go{font-size:14px;padding:8px 6px}.ci{width:42px;height:42px;font-size:24px;border-radius:12px}
  .card h3{font-size:16px}.card .t{font-size:12px;line-height:1.5}
  .go{padding:9px;font-size:16px;border-radius:12px}
  .soon .go{padding:5px;font-size:13px;box-shadow:0 3px 0 #8d96a5}
@@ -87,11 +87,13 @@ window.addEventListener("load",()=>{const c=document.getElementById("fechip");if
 
 /* ===== ألعاب تنمية المهارات: كل ما نعمل لعبة جديدة نضيفها هنا ===== */
 const SKILLS=[
- {e:"🎨",c:"#ffe3c4",title:"الفنان الصغير",t:"ارسم · لوّن · وصّل · كلمات عربي وإنجليزي",url:"skills/wasl/",key:"wasl1",isNew:1},
+ {img:"skills/assets/girl.webp",g:"linear-gradient(160deg,#ff4fa3,#b43ce6)",title:"الفنان الصغير",t:"ارسم · لوّن · وصّل · كلمات عربي وإنجليزي",url:"skills/wasl/",key:"wasl1"},
+ {img:"skills/assets/boy.webp",g:"linear-gradient(160deg,#ffb020,#ff5a36)",title:"المهندس الصغير",t:"مسطرة · فرجار · زوايا · مجسمات",url:"skills/geo/",key:"geo1",isNew:1},
  {e:"🧠",c:"#d6e8ff",title:"ألغاز وذاكرة",t:"قريبًا"}];
-function skProg(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(v&&v.stars){return{st:Object.values(v.stars).reduce((a,b)=>a+b,0),co:v.coins||0}}}catch(e){}return null}
-function renderSk(){$("#skgrid").innerHTML=SKILLS.map(it=>{const ready=!!it.url;const p=ready?skProg(it.key):null;
- return `<div class="card${ready?"":" soon"}">${it.isNew?'<span class="badge">جديد</span>':""}<div class="ci" style="--c:${it.c}">${it.e}</div><h3>${it.title}</h3><div class="t">${it.t}</div>
+function skProg(k){try{const v=JSON.parse(localStorage.getItem(k)||"null");if(!v)return null;if(v.stars){return{st:Object.values(v.stars).reduce((a,b)=>a+b,0),co:v.coins||0}}const st=Object.keys(v).filter(x=>/^\d+$/.test(x)).reduce((a,x)=>a+(+v[x]||0),0);if(st||v.coins)return{st,co:v.coins||0}}catch(e){}return null}
+function renderSk(){$("#skgrid").innerHTML=SKILLS.map(it=>{const ready=!!it.url;
+ if(it.img)return `<div class="card mc" style="background:${it.g}"><div class="cm"><img src="${it.img}" alt="${it.title}" loading="lazy"></div><h3>${it.title}</h3><a class="go" href="${it.url}">ابدأ اللعب ▶</a></div>`;const p=ready?skProg(it.key):null;
+ return `<div class="card${ready?"":" soon"}">${it.isNew?'<span class="badge">جديد</span>':""}${it.img?`<div class="cm" style="--g:${it.g}"><img src="${it.img}" alt="${it.title}" loading="lazy"></div>`:`<div class="ci" style="--c:${it.c}">${it.e}</div>`}<h3>${it.title}</h3><div class="t">${it.t}</div>
  ${p?`<div class="st"><span><img src="${IMG.star}" alt=""> ${p.st}</span><span>🪙 ${p.co}</span></div>`:""}
  <a class="go" href="${it.url||"#"}">${ready?(p?"كمّل اللعب ▶":"ابدأ اللعب ▶"):"🔒 قريبًا"}</a></div>`}).join("")}
 const FOX={home:"أهلًا يا بطل! أنا الفنك 🦊 هكون معاك في كل رحلة. اختار نوع الألعاب من تحت 👇",cur:"اختار صفك من فوق، واللعبة اللي جاهزة هتلاقيها منوّرة 🌟",sk:"هنا هتلعب وتتعلم ترسم وتفكّر وتعرف كلمات جديدة بالعربي والإنجليزي ✏️"};
