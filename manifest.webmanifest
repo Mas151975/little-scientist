@@ -1,0 +1,20 @@
+{
+  "name": "بوابة العالِم الصغير",
+  "short_name": "العالِم الصغير",
+  "description": "ألعاب المناهج الدراسية وألعاب المهارات للأطفال: العلوم والرياضيات، الفنان الصغير، المهندس الصغير.",
+  "lang": "ar",
+  "dir": "rtl",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff7ee",
+  "theme_color": "#7b3fe4",
+  "categories": ["education", "kids", "games"],
+  "icons": [
+    {"src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -361,6 +361,15 @@
       var base = 'font-family:Cairo,Tahoma,sans-serif;direction:rtl;border:0;cursor:pointer;flex:none;' +
         ('height:40px;border-radius:99px;padding:0 14px;font-size:14px;font-weight:800;background:#1f2a6b;color:#fff;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis');
       if (slot) { c.style.cssText = base + ';margin:0 8px'; slot.insertBefore(c, sf.nextSibling); }
+      /* main site only: a small app icon next to Register that opens the kids portal ready to install the app */
+      if (slot && location.hostname.indexOf('kids.') !== 0 && !document.getElementById('fe-app')) {
+        var ap = document.createElement('a'); ap.id = 'fe-app'; ap.href = 'https://kids.future-experts20.com/?install=1'; ap.target = '_blank'; ap.rel = 'noopener';
+        ap.title = 'نزّل تطبيق العالِم الصغير'; ap.setAttribute('aria-label', ap.title);
+        ap.innerHTML = '<img src="https://kids.future-experts20.com/app/icon-192.png" alt="" style="width:40px;height:40px;border-radius:12px;display:block">';
+        ap.style.cssText = 'flex:none;margin:0 2px;display:block;line-height:0;box-shadow:0 2px 8px rgba(123,63,228,.35);border-radius:12px';
+        ap.onclick = function () { try { gtag('event', 'app_link_click', { from: 'main_site' }); } catch (e) {} };
+        slot.insertBefore(ap, c.nextSibling);
+      }
       else { c.style.cssText = base + ';position:fixed;left:14px;bottom:14px;z-index:9999;box-shadow:0 4px 14px rgba(11,31,77,.28)'; document.body.appendChild(c); }
       if (false) {
         a = document.createElement('a'); a.id = 'fe-admin'; a.href = FAMILY_URL + 'admin/';
