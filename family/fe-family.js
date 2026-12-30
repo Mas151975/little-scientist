@@ -288,6 +288,7 @@
       a.innerHTML = '👥 أعضاء الكوميونيتي <b>…</b>';
       a.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:9999;background:#1f2a6b;color:#fff;font:800 15px/1.2 Cairo,Tahoma,sans-serif;padding:10px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.25);text-decoration:none;direction:rtl';
       document.body.appendChild(a);
+      var st = document.createElement('style'); st.textContent = 'a[href="../../#skills"]{display:none!important}'; document.head.appendChild(st);
       FE._F.db.collection('families').get().then(function (q) { a.querySelector('b').textContent = q.size; }, function () { a.querySelector('b').textContent = ''; });
     }).catch(function () {});
   };
@@ -411,4 +412,21 @@
     FE.adminBtn();
     if (opts.floatChip && !document.getElementById('fe-chip')) { var c = FE.chipEl(); c.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999'; document.body.appendChild(c); }
   };
+})();
+
+/* 🚪 exit button in every game: back to the portal home */
+(function () {
+  try {
+    if (location.hostname.indexOf('kids.') !== 0 && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    if (!/^\/skills\//.test(location.pathname)) return;  /* curriculum games already have their own red ✖ exit */
+    var add = function () {
+      if (document.getElementById('fe-exit')) return;
+      var a = document.createElement('a'); a.id = 'fe-exit'; a.href = '/'; a.setAttribute('aria-label', 'خروج من اللعبة');
+      a.innerHTML = '<span style="font-size:1.05rem">🏠</span><b style="font-weight:800">خروج</b>';
+      a.style.cssText = 'position:fixed;top:calc(8px + env(safe-area-inset-top));right:8px;z-index:2147483000;display:flex;align-items:center;gap:4px;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2b2160;font:700 14px Cairo,Tahoma,sans-serif;text-decoration:none;box-shadow:0 3px 12px rgba(0,0,0,.25);direction:rtl';
+      a.onclick = function () { try { gtag('event', 'game_exit', { game: location.pathname.split('/')[2] || '' }); } catch (e) {} };
+      document.body.appendChild(a);
+    };
+    if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  } catch (e) {}
 })();
