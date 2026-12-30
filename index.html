@@ -115,6 +115,7 @@ else{var c=t.closest(".card");ga_ev("game_open",{subject:c&&c.querySelector("h3"
 <div id="appsteps-ios" hidden>1️⃣ دوس على زرار <b>المشاركة</b> ⬆️ تحت في Safari<br>2️⃣ اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ➕<br>3️⃣ دوس <b>«إضافة»</b> 🎉</div>
 <button id="appgo" style="background:linear-gradient(135deg,#7b3fe4,#ff4fa3);color:#fff;font-weight:800;font-size:1.1rem;padding:10px 26px" hidden>📲 نزّل دلوقتي</button><br><button onclick="this.closest('#appios').style.display='none'">بعدين</button></div></div>
 <script>(()=>{const framed=window.self!==window.top,standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone){try{gtag('set','user_properties',{app_user:'yes'});gtag('event','app_open',{platform:/iphone|ipad|ipod/i.test(navigator.userAgent)?'ios':'android'})}catch(e){}try{if(!localStorage.getItem('app_first')){localStorage.setItem('app_first','1');gtag('event','app_first_open')}}catch(e){}}
 if('serviceWorker'in navigator&&!framed)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 if(framed||standalone)return;const wantApp=!!window.__wantApp;let dismissed=false;try{dismissed=localStorage.getItem('appx')==='1'}catch(e){}if(dismissed&&!wantApp)return;
 const b=document.getElementById('appbtn'),ga=(n)=>{try{gtag('event',n)}catch(e){}};let ev=null;

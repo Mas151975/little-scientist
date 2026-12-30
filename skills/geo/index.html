@@ -335,13 +335,13 @@ function announce(n,en){last=n;window.onShape&&onShape(n,en);$('dname').innerHTM
  found.add(n);save.found=[...found];store()}
 function hide(){cancelAnimationFrame(an);an=0;const L=document.getElementById('dlife');if(L)L.hidden=true}
 function header(){panel(x,[[$('dname').textContent,'#1f6fd1',20],[$('dhint').textContent,'#1f2a44',13]])}
-function draw(){x.setTransform(2,0,0,2,0,120);x.clearRect(0,-60,360,480);x.lineCap=x.lineJoin='round';header();x.strokeStyle='#e8eef7';x.lineWidth=1;
+function draw(){x.setTransform(2,0,0,2,0,120);window.labLock&&labLock(cur);x.clearRect(0,-60,360,480);x.lineCap=x.lineJoin='round';header();x.strokeStyle='#e8eef7';x.lineWidth=1;
  for(let i=0;i<=420;i+=CM){x.beginPath();x.moveTo(i,0);x.lineTo(i,420);x.moveTo(0,i);x.lineTo(360,i);x.stroke()}
  for(const it of cur?[...items,cur]:items){x.strokeStyle=it.col;x.lineWidth=4;x.beginPath();
   if(it.t==='compass'){x.arc(...it.c,it.r,0,7);x.stroke();x.fillStyle=it.col;x.beginPath();x.arc(...it.c,4,0,7);x.fill();if(it===cur){x.beginPath();x.moveTo(...it.c);x.lineTo(it.c[0]+it.r,it.c[1]);x.stroke();x.font='bold 15px sans-serif';x.textAlign='center';x.fillText(`r = ${(it.r/CM).toFixed(1)} سم`,it.c[0],it.c[1]+18);drawCompass(it.c,[it.c[0]+it.r,it.c[1]],x)}}
   else{const p=it.t==='ruler'?[it.a,it.b]:it.p;p.forEach((q,i)=>i?x.lineTo(...q):x.moveTo(...q));x.stroke();
    if(it.t==='ruler'){x.fillStyle=it.col;for(const q of p){x.beginPath();x.arc(...q,6,0,7);x.fill()}x.font='bold 13px sans-serif';x.textAlign='center';x.fillText(`${(D(...p)/CM).toFixed(1)} سم`,(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2-8)}}}if(window.labTool)labTool(x,cur)}
-function solid(k){hide();const F={cube:[[[-1,-1],[1,-1],[1,1],[-1,1]],2,1,'مكعب'],box:[[[-1.5,-.8],[1.5,-.8],[1.5,.8],[-1.5,.8]],1.4,1,'متوازي مستطيلات'],prism:[[[0,-1],[1,.8],[-1,.8]],1.8,1,'منشور ثلاثي'],cyl:[Array.from({length:32},(_,i)=>[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)]),2.2,4,'أسطوانة']}[k];if(!F)return;
+function solid(k){hide();window.solidStart&&solidStart();const F={cube:[[[-1,-1],[1,-1],[1,1],[-1,1]],2,1,'مكعب'],box:[[[-1.5,-.8],[1.5,-.8],[1.5,.8],[-1.5,.8]],1.4,1,'متوازي مستطيلات'],prism:[[[0,-1],[1,.8],[-1,.8]],1.8,1,'منشور ثلاثي'],cyl:[Array.from({length:32},(_,i)=>[Math.cos(i*Math.PI/16),Math.sin(i*Math.PI/16)]),2.2,4,'أسطوانة']}[k];if(!F)return;
  const [pts,dep,step,nm]=F,ease=v=>v<0?0:v>1?1:v*v*(3-2*v),t0=performance.now();
  const run=t=>{const s=(t-t0)/1000,e=ease((s-.7)/1.6),turn=ease((s-.7)/1.6),a=turn*.65+(s>2.3?Math.sin((s-2.3)*1.1)*.45:0),b=turn*.38,z1=-dep/2,z2=-dep/2+dep*e;
   x.setTransform(2,0,0,2,0,120);x.clearRect(0,-60,360,480);header();
@@ -645,13 +645,13 @@ window.mineRow=box=>{const S=sh(),pens=SHOP[0][2].filter(x=>S.own['pens:'+x[0]])
 window.labTool=(k,it)=>{if(typeof dtool==='undefined'||!dtool)return;
  const rul=(a,p)=>{const d=Math.hypot(p[0]-a[0],p[1]-a[1]),L=Math.max(d,240);k.save();k.translate(...a);k.rotate(Math.atan2(p[1]-a[1],p[0]-a[0]));k.fillStyle='#ffd54acc';k.strokeStyle='#b08a00';k.lineWidth=1.2;k.fillRect(-12,6,L+24,30);k.strokeRect(-12,6,L+24,30);
   k.strokeStyle='#6b5200';k.lineWidth=1;k.fillStyle='#4a3900';k.font='10px sans-serif';k.textAlign='center';for(let i=0;i<=L/3;i++){k.beginPath();k.moveTo(i*3,6);k.lineTo(i*3,i%10?11:17);k.stroke();if(i%10===0)k.fillText(i/10,i*3,28)}k.restore()};
- if(dtool==='ruler'){if(it&&it.t==='ruler')rul(it.a,it.b);else rul([60,330],[300,330])}
+ if(dtool==='ruler'){if(it&&it.t==='ruler'&&it._ang!==undefined)rul(it.a,[it.a[0]+Math.cos(it._ang)*240,it.a[1]+Math.sin(it._ang)*240]);else if(it&&it.t==='ruler')rul(it.a,[it.a[0]+240,it.a[1]]);else rul([60,330],[300,330])}
  else if(dtool==='compass'&&!(it&&it.t==='compass')){try{drawCompass([180,230],[215,230],k)}catch(e){}}};
 
 /* after a drawn shape becomes a solid, show where that solid lives in our world */
 window.solidLife=k=>{if(!dfree&&ds>=0&&DST[ds]&&DST[ds][5]===k&&window.onShape){const t=DST[ds][4];DST[ds][4]=null;try{onShape(DST[ds][0],DST[ds][2])}finally{DST[ds][4]=t}return}const en={cube:'Cube',box:'Cuboid',prism:'Triangular prism',cyl:'Cylinder'}[k];if(!en)return;let h=$('dlife');
  if(!h){h=document.createElement('div');h.id='dlife';h.className='card';h.style.marginTop='8px';$('d3').parentNode.after(h)}h.hidden=false;h.replaceChildren();lifeRow(en,h);
- const t=h.querySelector('.lt');if(t)t.textContent='🌍 المجسم ده موجود في حياتنا!';setTimeout(()=>h.scrollIntoView({behavior:'smooth',block:'nearest'}),300)};
+ const t=h.querySelector('.lt');if(t)t.textContent='🌍 المجسم ده موجود في حياتنا!';};
 
 /* 📐 after a closed shape: every corner gets its angle in degrees */
 const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),DG=n=>`${AR(n)} درجة`;
@@ -667,6 +667,14 @@ window.angleMarks=m=>{const v=polyOf(m);if(!v)return;const k=cv.getContext('2d')
 const _aw2=window.afterWin;window.afterWin=(kk,prev)=>{_aw2(kk,prev);const m=M[cur],v=polyOf(m);if(!v)return;const A=polyAngles(v),n=v.length,sum=A.reduce((a,b)=>a+b,0),same=A.every(x=>Math.abs(x-A[0])<=1);
  const f=$('fact');if(!f||f.querySelector('.angs'))return;const d=document.createElement('div');d.className='angs';
  d.innerHTML=(/زوايا/.test(f.textContent)?'📐 ':`📐 <b>${AR(n)} أضلاع و${AR(n)} زوايا</b><br>`)+`${same?`كل زاوية <b>${DG(A[0])}</b><br>مجموعهم <b>${DG((n-2)*180)}</b>`:`مجموع زواياه دايمًا <b>${DG((n-2)*180)}</b><br><small>كل زاوية لوحدها ممكن تتغير حسب شكل الرسمة</small>`}`;f.append(d)};
+
+/* the ruler in «صمّم بنفسك» settles at the start point: once the child picks a direction it stays put and the pencil runs along its edge */
+window.labLock=it=>{if(typeof dtool==='undefined'||dtool!=='ruler'||!it||it.t!=='ruler'||!it.a||!it.b)return;
+ const dx=it.b[0]-it.a[0],dy=it.b[1]-it.a[1],d=Math.hypot(dx,dy),st=Math.PI/12,an=Math.atan2(dy,dx);
+ if(it._ang===undefined){if(d<26)return;it._ang=Math.round(an/st)*st;return}
+ let df=Math.abs(an-it._ang);if(df>Math.PI)df=2*Math.PI-df;if(d>40&&df>0.21)it._ang=Math.round(an/st)*st};
+/* while a drawn shape turns into a solid, nothing else moves the page */
+window.solidStart=()=>{const L=$('dlife');if(L)L.hidden=true;document.querySelectorAll('#ddone .life').forEach(e=>e.style.display='none');try{$('dc').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
 /* ---------- certificate when every level has a star ---------- */
 window.afterHome=()=>{const all=M.every((m,i)=>save[i]);let b=$('certbtn');if(!b){b=document.createElement('button');b.id='certbtn';b.className='p';b.style.cssText='width:100%;font-size:1.15rem;margin:10px 0';b.onclick=cert;$('medals').before(b)}
  b.textContent=all?'🏅 شهادتك يا مهندس!':`🏅 الشهادة بعد ما تخلّص كل المراحل (${M.filter((m,i)=>save[i]).length} من ${M.length})`;b.disabled=!all};
